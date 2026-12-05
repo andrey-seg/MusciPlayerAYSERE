@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>CDDisc</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 100%; aspect-ratio: 1 / 1; border-radius: 50%; filter: {{shadowFilter}}">
+
+  <sc-if value="{{spindle}}" hint-placeholder-val="{{ false }}">
+    <div ref="{{setTable}}" style="position: absolute; left: 35.5%; top: 35.5%; width: 29%; height: 29%; border-radius: 50%; will-change: transform; -webkit-mask-image: radial-gradient(circle closest-side, #000 98%, transparent 100%); mask-image: radial-gradient(circle closest-side, #000 98%, transparent 100%)">
+      <svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true">
+        <circle cx="50" cy="50" r="49.5" fill="#19191a"></circle>
+        <circle cx="50" cy="50" r="49.2" fill="none" stroke="rgba(255,255,255,.10)" stroke-width=".5"></circle>
+        <circle cx="50" cy="50" r="43.5" fill="none" stroke="rgba(0,0,0,.6)" stroke-width=".9"></circle>
+        <circle cx="65.5" cy="76.8" r="4.6" fill="#050505"></circle>
+        <circle cx="19" cy="50" r="4.6" fill="#050505"></circle>
+        <circle cx="65.5" cy="23.2" r="4.6" fill="#050505"></circle>
+        <circle cx="50" cy="50" r="24" fill="#0e0e0f"></circle>
+      </svg>
+    </div>
+  </sc-if>
+
+  <div ref="{{setSpin}}" style="position: absolute; inset: 0; border-radius: 50%; will-change: transform; backface-visibility: hidden; -webkit-mask-image: radial-gradient(circle closest-side, transparent 12.3%, #000 12.8%, #000 98.9%, transparent 100%); mask-image: radial-gradient(circle closest-side, transparent 12.3%, #000 12.8%, #000 98.9%, transparent 100%)">
+    <div style="position: absolute; inset: 0; border-radius: 50%; background: {{plastic}}"></div>
+    <div style="position: absolute; left: 32%; top: 32%; width: 36%; height: 36%; border-radius: 50%; background: conic-gradient(from 200deg, #9fe3ff, #f3a6e4, #ffe99a, #a6f0c4, #9dbaff, #f7a9c0, #c9f3ff, #ffd28f, #a8dcff, #9fe3ff); -webkit-mask-image: radial-gradient(circle closest-side, transparent 80%, rgba(0,0,0,.6) 88%, #000 95%, #000 98.5%, transparent 100%); mask-image: radial-gradient(circle closest-side, transparent 80%, rgba(0,0,0,.6) 88%, #000 95%, #000 98.5%, transparent 100%)"></div>
+    <div style="position: absolute; inset: 0.9%; border-radius: 50%; background: #ffffff; -webkit-mask-image: radial-gradient(circle closest-side, transparent 34.3%, #000 34.9%, #000 98.8%, transparent 100%); mask-image: radial-gradient(circle closest-side, transparent 34.3%, #000 34.9%, #000 98.8%, transparent 100%)">
+      <div style="position: absolute; inset: 0; border-radius: 50%; background: {{cover}}; filter: saturate(.93) contrast(.97) brightness(1.02)"></div>
+      <div style="position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle closest-side, rgba(0,0,0,.10) 34.8%, transparent 37%, transparent 96%, rgba(0,0,0,.10) 100%)"></div>
+    </div>
+    <svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true" style="position: absolute; inset: 0">
+      <circle cx="50" cy="50" r="49.85" fill="none" stroke="rgba(60,80,90,.35)" stroke-width=".25"></circle>
+      <circle cx="50" cy="50" r="49.5" fill="none" stroke="rgba(255,255,255,.8)" stroke-width=".25"></circle>
+      <circle cx="50" cy="50" r="17.1" fill="none" stroke="rgba(0,0,0,.10)" stroke-width=".2"></circle>
+      <circle cx="50" cy="50" r="15.6" fill="none" stroke="rgba(255,255,255,.55)" stroke-width=".35"></circle>
+      <circle cx="50" cy="50" r="11.9" fill="none" stroke="rgba(255,255,255,.85)" stroke-width=".45"></circle>
+      <circle cx="50" cy="50" r="11.4" fill="none" stroke="rgba(40,60,70,.22)" stroke-width=".3"></circle>
+      <circle cx="50" cy="50" r="10.9" fill="none" stroke="rgba(255,255,255,.5)" stroke-width=".25"></circle>
+      <path d="M50 40.4 A9.6 9.6 0 0 1 59.6 50" fill="none" stroke="rgba(25,30,45,.55)" stroke-width=".9" stroke-dasharray=".6 .5"></path>
+      <circle cx="50" cy="50" r="7.9" fill="none" stroke="rgba(255,255,255,.7)" stroke-width=".4"></circle>
+      <circle cx="50" cy="50" r="6.45" fill="none" stroke="rgba(40,60,70,.35)" stroke-width=".3"></circle>
+    </svg>
+  </div>
+
+  <div style="position: absolute; inset: 0; border-radius: 50%; pointer-events: none; background: linear-gradient(135deg, rgba(255,255,255,.38) 0%, rgba(255,255,255,0) 42%, rgba(0,0,0,0) 60%, rgba(0,0,0,.10) 100%); mix-blend-mode: soft-light; -webkit-mask-image: radial-gradient(circle closest-side, transparent 12.3%, #000 12.8%, #000 98.9%, transparent 100%); mask-image: radial-gradient(circle closest-side, transparent 12.3%, #000 12.8%, #000 98.9%, transparent 100%)"></div>
+  <div style="position: absolute; inset: 0; border-radius: 50%; pointer-events: none; background: conic-gradient(from 300deg, transparent 0deg, rgba(255,255,255,.22) 25deg, transparent 55deg, transparent 180deg, rgba(255,255,255,.15) 205deg, transparent 235deg); mix-blend-mode: screen; -webkit-mask-image: radial-gradient(circle closest-side, transparent 12.3%, #000 12.8%, #000 98.9%, transparent 100%); mask-image: radial-gradient(circle closest-side, transparent 12.3%, #000 12.8%, #000 98.9%, transparent 100%)"></div>
+
+  <sc-if value="{{spindle}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 42.75%; top: 42.75%; width: 14.5%; height: 14.5%; filter: drop-shadow(0 1.5px 1.5px rgba(0,0,0,.5))">
+      <div ref="{{setHub}}" style="width: 100%; height: 100%; border-radius: 50%; will-change: transform">
+        <svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true">
+          <circle cx="50" cy="50" r="42" fill="#1c1c1d"></circle>
+          <circle cx="50" cy="50" r="41.2" fill="none" stroke="rgba(255,255,255,.13)" stroke-width="1.4"></circle>
+          <path d="M67.9 56.5L87.6 63.7M50 69L50 90M32.1 56.5L12.4 63.7M32.1 43.5L12.4 36.3M50 31L50 10M67.9 43.5L87.6 36.3" stroke="#050505" stroke-width="2.6" stroke-linecap="round"></path>
+          <circle cx="88.5" cy="50" r="5.3" fill="#c9cdd0"></circle>
+          <circle cx="30.75" cy="83.3" r="5.3" fill="#c9cdd0"></circle>
+          <circle cx="30.75" cy="16.7" r="5.3" fill="#c9cdd0"></circle>
+          <circle cx="50" cy="50" r="11.5" fill="#141415"></circle>
+          <circle cx="50" cy="50" r="5.6" fill="#030303"></circle>
+          <circle cx="50" cy="50" r="3.4" fill="#8a8f94"></circle>
+        </svg>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"cover":{"editor":null,"default":"radial-gradient(circle at 70% 30%, #ffd23f 0 22%, transparent 22.5%), linear-gradient(135deg, #ff6a3d, #5b1fa8)"},"spinning":{"editor":"boolean","default":true},"speed":{"editor":"float","default":3,"min":1,"max":10,"step":0.5,"unit":"s"},"spindle":{"editor":"boolean","default":true},"shadow":{"editor":"boolean","default":true},"$preview":{"width":320,"height":320}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.angle = Math.random() * 360;
+    this.els = { spin: null, table: null, hub: null };
+    const mk = (k) => (el) => { this.els[k] = el; this.apply(); };
+    this.setSpin = mk('spin'); this.setTable = mk('table'); this.setHub = mk('hub');
+  }
+  apply() {
+    const t = 'rotate(' + this.angle.toFixed(2) + 'deg)';
+    for (const k in this.els) { if (this.els[k]) this.els[k].style.transform = t; }
+  }
+  componentDidMount() {
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let last = performance.now();
+    const tick = (now) => {
+      const dt = Math.min(0.1, (now - last) / 1000); last = now;
+      if ((this.props.spinning ?? true) && !reduce) {
+        this.angle = (this.angle + dt * 360 / (this.props.speed || 3)) % 360;
+        this.apply();
+      }
+      this.raf = requestAnimationFrame(tick);
+    };
+    this.raf = requestAnimationFrame(tick);
+  }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); }
+  renderVals() {
+    const p = this.props;
+    const spindle = p.spindle ?? true;
+    return {
+      cover: p.cover || 'linear-gradient(135deg, #9CB080, #2B5748)',
+      spindle,
+      plastic: spindle
+        ? 'radial-gradient(circle closest-side, rgba(246,249,250,.22) 0%, rgba(246,249,250,.2) 30%, rgba(225,232,235,.45) 100%)'
+        : 'radial-gradient(circle closest-side, rgba(246,249,250,.6) 0%, rgba(246,249,250,.5) 30%, rgba(225,232,235,.45) 100%)',
+      shadowFilter: (p.shadow ?? true) ? 'drop-shadow(0 10px 14px rgba(0,0,0,.35)) drop-shadow(0 1px 2px rgba(0,0,0,.3))' : 'none',
+      setSpin: this.setSpin, setTable: this.setTable, setHub: this.setHub
+    };
+  }
+}
+</script>
+</body>
+</html>

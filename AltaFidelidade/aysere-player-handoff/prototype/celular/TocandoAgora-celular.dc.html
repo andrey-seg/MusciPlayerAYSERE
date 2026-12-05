@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Tocando agora (celular) — aysere.player</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"Roboto";font-weight:400;src:url(/_blob/d74c88ac8cb903319f85be9ebdff8c55) format("woff2");font-display:swap}
+@font-face{font-family:"Roboto";font-weight:500;src:url(/_blob/c8f5ce2109fba908a0c4c91d556d1782) format("woff2");font-display:swap}
+@font-face{font-family:"Roboto";font-weight:600 900;src:url(/_blob/4c13a9eb46c3924e2611255eba4a7da8) format("woff2");font-display:swap}
+@font-face{font-family:"Pixelout";src:url(/_blob/0e1b0e7c78c4954263db2e359b43fe1f) format("truetype");font-display:swap}
+body{margin:0;background:#000000}
+a{color:#9CB080;text-decoration:none}a:hover{color:#B9CBA0;text-decoration:underline}
+.wp-cromado{background-image:url(/_blob/f3f826f7eba946e3c78e1e5683c11409)}.wp-floresta{background-image:url(/_blob/4ca82d791cc6db29851f1370bc137848)}.wp-neve{background-image:url(/_blob/f3eda0f18564a2abfd30a1f9146b3141)}.wp-jardim{background-image:url(/_blob/c45e75c7708fc7c6fab4df81877cdbf7)}
+.gx-row:hover{background:rgba(156,176,128,.1) !important}
+.gx-btn:hover{filter:brightness(1.12);text-decoration:none}
+.gx-in:focus{outline:none;border-color:#9CB080 !important;box-shadow:0 0 0 3px rgba(156,176,128,.25)}
+.gx-in::placeholder{color:#8A9A86}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid #9CB080;outline-offset:2px}
+.term{position:relative;padding-top:64px !important}
+.term::before{content:"\25A0 \25A0 \25A0   TERMINAL" attr(data-term);position:absolute;left:0;right:0;top:0;height:42px;display:flex;align-items:center;padding:0 16px;box-sizing:border-box;border-bottom:1.5px solid #9CB080;font-family:Pixelout,Roboto,sans-serif;font-size:14px;letter-spacing:.08em;color:#9CB080;text-shadow:0 0 6px rgba(156,176,128,.55);white-space:nowrap;overflow:hidden;pointer-events:none}
+.gx-in:focus{outline:none;border-color:#9CB080 !important;box-shadow:0 0 10px rgba(156,176,128,.4) !important;background:#111A13 !important}
+.gx-in::placeholder{color:#6F8466 !important}
+.gx-btn:hover{background:#9CB080 !important;color:#000000 !important;text-shadow:none !important}
+.tabbar{display:none}
+.ah-nav,.ah-add,.ah-name{display:none !important}
+.tabbar{display:flex}
+.mp-side{display:none !important}
+.term{padding-left:16px !important;padding-right:16px !important}
+.ph-h1{font-size:30px !important}
+
+*{text-shadow:0 1px 2px rgba(0,0,0,.55) !important}
+input,select,textarea,button,label,.tabbar a,.ah-nav a,.sx-mi{font-family:Roboto,system-ui,sans-serif !important;letter-spacing:0 !important}
+input,select{font-size:16px !important}
+button,.gx-btn{font-size:15px !important}
+.term{background-image:none !important;background-color:rgba(10,16,12,.36) !important;-webkit-backdrop-filter:blur(var(--gblur,14px)) saturate(1.5) !important;backdrop-filter:blur(var(--gblur,14px)) saturate(1.5) !important;padding:48px 14px 16px !important;border-radius:6px !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 8px rgba(156,176,128,.25) !important}
+.term::before{height:32px !important;font-size:11px !important;padding:0 12px !important}
+.ph-h1{font-size:24px !important;line-height:1.2 !important}
+.ph-title{font-size:24px !important}
+.ph-wrap{padding:10px 10px 14px !important;gap:14px !important}
+.ph-dim{background:rgba(0,0,0,var(--gdim,.22)) !important}
+.ah-root,.sx-hdr,.mp-root,.tabbar{background-color:rgba(10,16,12,.4) !important;background-image:none !important;-webkit-backdrop-filter:blur(var(--gblur,14px)) saturate(1.5) !important;backdrop-filter:blur(var(--gblur,14px)) saturate(1.5) !important}
+.ah-root{padding:6px 6px 6px 12px !important;gap:8px !important;border-radius:6px !important}
+.ah-logo{font-size:18px !important}
+.ah-sq{display:none !important}
+.mp-root{flex-wrap:nowrap !important;padding:8px 8px 14px !important;gap:8px !important;position:relative;border-radius:6px !important}
+.mp-left{flex:1 1 0 !important}
+.mp-mid{flex:0 0 auto !important}
+.mp-opt,.mp-t{display:none !important}
+.mp-disc{width:40px !important}
+.mp-prog{position:absolute !important;left:10px;right:10px;bottom:3px;max-width:none !important;width:auto !important}
+.tabbar a{font-size:11px !important;min-height:48px !important}
+.gx-cdgrid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;column-gap:14px !important;row-gap:20px !important;padding-right:0 !important}
+.ph-hide{display:none !important}
+.ph-full{flex:1 1 100% !important;max-width:100% !important;min-width:0 !important;padding-right:0 !important;box-sizing:border-box !important}
+.ph-case{max-width:220px !important;margin:0 !important}
+.ph-disc{flex:0 1 230px !important;min-width:0 !important;max-width:230px !important}
+.ph-circle{width:76px !important;height:76px !important}
+.ph-artist{width:84px !important}
+.al-row{grid-template-columns:40px minmax(0,1fr) 48px !important;padding-left:4px !important;padding-right:4px !important}
+.ph-ib{width:36px !important;height:36px !important}
+
+.cd-sticker{display:none !important}
+.tabbar{display:flex !important}
+</style>
+</helmet>
+<div class="wp-cromado" style="position: relative; min-height: 100vh; background-color: #000000; background-size: cover; background-position: center; background-attachment: fixed; color: #F1F4EE; font-family: Roboto, system-ui, sans-serif">
+  <div class="ph-dim" aria-hidden="true" style="position: absolute; inset: 0; background: rgba(0,0,0,{{dim}}); pointer-events: none"></div>
+  <div class="ph-wrap" style="position: relative; max-width: 1200px; margin: 0 auto; padding: 28px clamp(16px, 4vw, 48px) 32px; display: flex; flex-direction: column; gap: 28px">
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
+      <a href="Selecao-celular.dc.html" class="gx-btn" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 18px; border: 1.5px solid #618764; border-radius: 4px; background: rgba(0,0,0,.4); color: #DCE4D5; font-family: Pixelout, Roboto, sans-serif; font-size: 16px; letter-spacing: .04em; text-decoration: none; cursor: pointer; box-sizing: border-box"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg> Voltar</a>
+      <p style="margin: 0; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: #DCE4D5">Tocando agora</p>
+      <a href="Playlists-celular.dc.html" class="gx-btn" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 18px; border: 1.5px solid #618764; border-radius: 4px; background: rgba(0,0,0,.4); color: #DCE4D5; font-family: Pixelout, Roboto, sans-serif; font-size: 16px; letter-spacing: .04em; text-decoration: none; cursor: pointer; box-sizing: border-box"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg> Playlist</a>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: stretch">
+      <section aria-label="Player" class="term" data-term=" | player" style="flex: 1.5 1 520px; min-width: 0; background-color: rgba(0,0,0,.55); background-image: repeating-linear-gradient(0deg, rgba(156,176,128,.05) 0 1px, transparent 1px 3px); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); border: 1.5px solid #9CB080; box-shadow: 0 0 14px rgba(156,176,128,.35), inset 0 0 24px rgba(156,176,128,.08); border-radius: 8px; padding: clamp(24px, 4vw, 48px); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: clamp(16px, 4vw, 36px)">
+        <div class="ph-disc" role="img" aria-label="{{discLabel}}" style="flex: 0 1 360px; min-width: 220px; max-width: 360px">
+          <dc-import name="CDDisc" cover="{{cur.cover}}" spinning="{{playing}}" speed="{{speed}}" spindle="{{yes}}" shadow="{{yes}}" hint-size="100%,360px"></dc-import>
+        </div>
+        <div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center">
+          <div>
+            <p style="margin: 0; font-size: 16px; color: #DCE4D5">{{cur.artist}}</p>
+            <h1 class="ph-h1" style="margin: 6px 0 0; font-family: Pixelout, sans-serif; font-weight: 400; font-size: 42px; overflow-wrap: anywhere; line-height: 1.1">{{cur.title}}</h1>
+            <p style="margin: 8px 0 0; font-size: 13px; color: #9CB080">{{cur.line}}</p>
+          </div>
+          <div style="width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 10px">
+            <div style="position: relative; height: 72px; border-radius: 14px; background: rgba(0,0,0,.35)">
+              <div aria-hidden="true" style="position: absolute; inset: 0 12px; display: flex; align-items: center; gap: 2px; pointer-events: none">
+                <sc-for list="{{bars}}" as="b" hint-placeholder-count="56">
+                  <span style="flex: 1 1 0; min-width: 2px; height: {{b.h}}; border-radius: 2px; background: {{b.c}}; box-shadow: {{b.glow}}; transition: height 900ms ease-in-out"></span>
+                </sc-for>
+              </div>
+              <input type="range" min="0" max="{{durS}}" value="{{elapsed}}" onChange="{{seek}}" aria-label="Posição na faixa" aria-valuetext="{{elapsedTxt}} de {{cur.duration}}" style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer">
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 13px; color: #DCE4D5; font-variant-numeric: tabular-nums"><span>{{elapsedTxt}}</span><span>{{cur.duration}}</span></div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 6px; padding: 6px; border-radius: 4px; background: rgba(0,0,0,.35); border: 1px solid rgba(220,228,213,.14)">
+            <button type="button" onClick="{{toggleShuffle}}" aria-pressed="{{shuffleStr}}" aria-label="Aleatório" style="width: 48px; height: 48px; border: 0; border-radius: 4px; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; color: {{shuffleColor}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"></path></svg></button>
+            <button type="button" onClick="{{prev}}" aria-label="Faixa anterior" style="width: 48px; height: 48px; border: 0; border-radius: 4px; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #DCE4D5"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 6h2v12H6zM9.5 12 18 18V6z"></path></svg></button>
+            <button type="button" onClick="{{togglePlay}}" aria-label="{{playLabel}}" style="width: 62px; height: 62px; border: 0; border-radius: 4px; background: #9CB080; color: #000000; cursor: pointer; display: flex; align-items: center; justify-content: center">
+              <sc-if value="{{playing}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"></path></svg></sc-if>
+              <sc-if value="{{paused}}" hint-placeholder-val="{{ true }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></sc-if>
+            </button>
+            <button type="button" onClick="{{next}}" aria-label="Próxima faixa" style="width: 48px; height: 48px; border: 0; border-radius: 4px; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #DCE4D5"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"></path></svg></button>
+            <button type="button" onClick="{{cycleRepeat}}" aria-label="{{repeatLabel}}" style="width: 48px; height: 48px; border: 0; border-radius: 4px; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; position: relative; color: {{repeatColor}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"></path></svg><sc-if value="{{repeatOne}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; top: 9px; right: 9px; font-size: 9px; font-weight: 700">1</span></sc-if></button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px">
+            <button type="button" onClick="{{toggleLike}}" aria-pressed="{{likedStr}}" aria-label="Favoritar" style="width: 48px; height: 48px; border: 0; border-radius: 4px; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; color: {{likeColor}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="{{likeFill}}" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></button>
+            <span style="color: #DCE4D5; display: flex"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16.5 8.5a5 5 0 0 1 0 7"></path></svg></span>
+            <input type="range" min="0" max="100" value="{{volume}}" onChange="{{setVolume}}" aria-label="Volume" style="width: 140px; accent-color: #9CB080">
+          </div>
+        </div>
+      </section>
+
+      <aside aria-label="Fila e letra" class="term" data-term=" | fila e letra" style="flex: 1 1 320px; min-width: 0; background-color: rgba(0,0,0,.55); background-image: repeating-linear-gradient(0deg, rgba(156,176,128,.05) 0 1px, transparent 1px 3px); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); border: 1.5px solid #9CB080; box-shadow: 0 0 14px rgba(156,176,128,.35), inset 0 0 24px rgba(156,176,128,.08); border-radius: 8px; padding: 22px; display: flex; flex-direction: column; gap: 16px">
+        <div role="tablist" aria-label="Painel" style="display: flex; gap: 6px; padding: 4px; border-radius: 4px; background: rgba(0,0,0,.3)">
+          <sc-for list="{{tabs}}" as="t" hint-placeholder-count="2">
+            <button type="button" role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}" style="flex: 1; height: 40px; border: 0; border-radius: 4px; background: {{t.bg}}; color: {{t.color}}; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{t.label}}</button>
+          </sc-for>
+        </div>
+        <sc-if value="{{tabQueue}}" hint-placeholder-val="{{ true }}">
+          <div role="tabpanel" aria-label="A seguir" style="display: flex; flex-direction: column; gap: 4px">
+            <p style="margin: 0 0 6px; font-size: 13px; color: #BAC5B4">{{queueInfo}}</p>
+            <sc-for list="{{queue}}" as="q" hint-placeholder-count="6">
+              <button type="button" class="gx-row" onClick="{{q.play}}" aria-current="{{q.cur}}" style="display: flex; align-items: center; gap: 12px; padding: 8px 10px; border: 0; border-radius: 12px; background: {{q.bg}}; color: #F1F4EE; font: inherit; text-align: left; cursor: pointer">
+                <span aria-hidden="true" style="width: 44px; height: 44px; flex: none; border-radius: 8px; background: {{q.cover}}"></span>
+                <span style="flex: 1; min-width: 0">
+                  <span style="display: block; font-size: 14px; font-weight: 600; color: {{q.titleColor}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{q.title}}</span>
+                  <span style="display: block; font-size: 12px; color: #BAC5B4">{{q.artist}}</span>
+                </span>
+                <span style="font-size: 12px; color: #BAC5B4; font-variant-numeric: tabular-nums">{{q.tag}}</span>
+              </button>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{tabLyrics}}" hint-placeholder-val="{{ false }}">
+          <div role="tabpanel" aria-label="Letra" style="display: flex; flex-direction: column; gap: 10px; padding: 4px 6px">
+            <sc-for list="{{lyrics}}" as="l" hint-placeholder-count="8">
+              <p style="margin: 0; font-size: {{l.size}}; line-height: 1.35; color: {{l.color}}; transition: color 300ms">{{l.text}}</p>
+            </sc-for>
+            <p style="margin: 10px 0 0; font-size: 12px; color: #8A9A86">Letra enviada por você · editar em Detalhes da faixa</p>
+          </div>
+        </sc-if>
+      </aside>
+    </div>
+    <div style="position: sticky; bottom: 12px; z-index: 40; display: flex; flex-direction: column; gap: 8px">
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    const cov = (a, b, c) => 'radial-gradient(circle at 70% 30%, ' + c + 'cc 0 22%, transparent 22.5%), linear-gradient(' + c + '80, ' + c + '80) 10% 88% / 50% 26% no-repeat, linear-gradient(135deg, ' + a + ', ' + b + ')';
+    this.T = [
+      { id: 0, title: 'Neon Tide', artist: 'Aurora Lane', duration: '3:42', color: '#618764', cover: cov('#ff6a3d', '#5b1fa8', '#ffd23f') },
+      { id: 1, title: 'Paper Skies', artist: 'The Quiet Hours', duration: '4:05', color: '#2B5748', cover: cov('#a7f3d0', '#0e7490', '#ffffff') },
+      { id: 2, title: 'Low Orbit', artist: 'Kiro', duration: '2:58', color: '#273338', cover: cov('#0b1026', '#3b82f6', '#f472b6') },
+      { id: 3, title: 'Saudade FM', artist: 'Lua Norte', duration: '3:31', color: '#9CB080', cover: cov('#fde68a', '#f97316', '#7c2d12') },
+      { id: 4, title: 'Glasshouse', artist: 'Mira Vale', duration: '4:17', color: '#618764', cover: cov('#f5d0fe', '#6d28d9', '#22d3ee') },
+      { id: 5, title: 'Static Bloom', artist: 'Nightjar', duration: '3:09', color: '#2B5748', cover: cov('#111827', '#ef4444', '#f9fafb') }
+    ];
+    this.LY = ['Desligo as luzes da cidade', 'e subo devagar', 'a Terra vira uma janela', 'que eu não sei fechar', 'Órbita baixa, sinal fraco', 'tua voz chegando em partes', 'eu giro em volta do que resta', 'e chamo isso de arte'];
+    this.state = { i: 2, playing: true, elapsed: 47, liked: true, shuffle: false, repeat: 0, volume: 70, tab: 'fila' };
+  }
+  secs(d) { const p = d.split(':'); return (+p[0]) * 60 + (+p[1]); }
+  componentDidMount() {
+    this.timer = setInterval(() => {
+      const s = this.state;
+      if (!s.playing) return;
+      const dur = this.secs(this.T[s.i].duration);
+      if (s.elapsed + 1 < dur) this.setState({ elapsed: s.elapsed + 1 });
+      else if (s.repeat === 2) this.setState({ elapsed: 0 });
+      else this.go(1);
+    }, 1000);
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+  go(d) {
+    const n = this.T.length;
+    const i = this.state.shuffle ? Math.floor(Math.random() * n) : (this.state.i + d + n) % n;
+    this.setState({ i, elapsed: 0, playing: true });
+  }
+  bars(sel, frac, playing, t) {
+    const N = 56, out = [], played = Math.round(frac * N);
+    for (let i = 0; i < N; i++) {
+      const x = i / N;
+      let v = 0.55 + 0.25 * Math.sin(x * 9 + sel * 1.7) + 0.15 * Math.sin(x * 23 + sel * 3.1) + 0.12 * Math.sin(x * 51 + sel);
+      v *= 0.55 + 0.45 * Math.sin(Math.PI * Math.min(1, x * 1.15 + 0.04));
+      if (playing) v *= 0.82 + 0.18 * Math.sin(t * 2.3 + i * 0.9);
+      v = Math.max(0.12, Math.min(1, v));
+      const on = i < played, head = i === played;
+      out.push({ h: Math.round(v * 100) + '%', c: head ? '#DCE4D5' : (on ? '#9CB080' : 'rgba(156,176,128,.28)'), glow: on || head ? '0 0 6px rgba(156,176,128,.55)' : 'none' });
+    }
+    return out;
+  }
+  renderVals() {
+    const s = this.state, n = this.T.length;
+    const cur = this.T[s.i];
+    const dur = this.secs(cur.duration);
+    const f = (x) => Math.floor(x / 60) + ':' + String(Math.floor(x % 60)).padStart(2, '0');
+    const lineIdx = Math.floor(s.elapsed / dur * this.LY.length);
+    const queue = [];
+    for (let k = 0; k < n; k++) {
+      const j = (s.i + k) % n, t = this.T[j];
+      queue.push({ ...t, cur: k === 0 ? 'true' : 'false', bg: k === 0 ? 'rgba(156,176,128,.16)' : 'transparent', titleColor: k === 0 ? '#9CB080' : '#F1F4EE', tag: k === 0 ? 'tocando' : t.duration, play: () => this.setState({ i: j, elapsed: 0, playing: true }) });
+    }
+    const left = this.T.reduce((a, t) => a + this.secs(t.duration), 0) - s.elapsed;
+    return {
+      dim: 0.45, yes: true, speed: 2.5,
+      cur: { ...cur, line: 'Faixa ' + String(s.i + 1).padStart(2, '0') + ' · Lado A · ' + (s.shuffle ? 'aleatório' : 'em ordem') },
+      discLabel: 'Disco de ' + cur.title + (s.playing ? ', girando' : ', parado'),
+      playing: s.playing, paused: !s.playing, playLabel: s.playing ? 'Pausar' : 'Tocar',
+      togglePlay: () => this.setState({ playing: !s.playing }),
+      prev: () => (s.elapsed > 3 ? this.setState({ elapsed: 0 }) : this.go(-1)),
+      next: () => this.go(1),
+      bars: this.bars(s.i, s.elapsed / dur, s.playing, s.elapsed),
+      durS: dur, elapsed: s.elapsed, elapsedTxt: f(s.elapsed),
+      seek: (e) => this.setState({ elapsed: +e.target.value }),
+      shuffleStr: s.shuffle ? 'true' : 'false', shuffleColor: s.shuffle ? '#9CB080' : '#AAB6A6',
+      toggleShuffle: () => this.setState({ shuffle: !s.shuffle }),
+      repeatColor: s.repeat ? '#9CB080' : '#AAB6A6', repeatOne: s.repeat === 2,
+      repeatLabel: ['Repetir: desligado', 'Repetir: tudo', 'Repetir: uma faixa'][s.repeat],
+      cycleRepeat: () => this.setState({ repeat: (s.repeat + 1) % 3 }),
+      likedStr: s.liked ? 'true' : 'false', likeColor: s.liked ? '#9CB080' : '#DCE4D5', likeFill: s.liked ? 'currentColor' : 'none',
+      toggleLike: () => this.setState({ liked: !s.liked }),
+      volume: s.volume, setVolume: (e) => this.setState({ volume: +e.target.value }),
+      tabs: [['fila', 'A seguir'], ['letra', 'Letra']].map(([id, label]) => ({ label, sel: s.tab === id ? 'true' : 'false', bg: s.tab === id ? '#DCE4D5' : 'transparent', color: s.tab === id ? '#000000' : '#DCE4D5', pick: () => this.setState({ tab: id }) })),
+      tabQueue: s.tab === 'fila', tabLyrics: s.tab === 'letra',
+      queue, queueInfo: n + ' faixas · ' + Math.round(left / 60) + ' min restantes',
+      lyrics: this.LY.map((text, k) => ({ text, color: k === lineIdx ? '#F1F4EE' : (k < lineIdx ? '#8A9A86' : '#BAC5B4'), size: k === lineIdx ? '22px' : '18px' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

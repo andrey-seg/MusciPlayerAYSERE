@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Álbum (celular) — aysere.player</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"Roboto";font-weight:400;src:url(/_blob/d74c88ac8cb903319f85be9ebdff8c55) format("woff2");font-display:swap}
+@font-face{font-family:"Roboto";font-weight:500;src:url(/_blob/c8f5ce2109fba908a0c4c91d556d1782) format("woff2");font-display:swap}
+@font-face{font-family:"Roboto";font-weight:600 900;src:url(/_blob/4c13a9eb46c3924e2611255eba4a7da8) format("woff2");font-display:swap}
+@font-face{font-family:"Pixelout";src:url(/_blob/0e1b0e7c78c4954263db2e359b43fe1f) format("truetype");font-display:swap}
+body{margin:0;background:#000000}
+a{color:#9CB080;text-decoration:none}a:hover{color:#B9CBA0;text-decoration:underline}
+.wp-cromado{background-image:url(/_blob/f3f826f7eba946e3c78e1e5683c11409)}.wp-floresta{background-image:url(/_blob/4ca82d791cc6db29851f1370bc137848)}.wp-neve{background-image:url(/_blob/f3eda0f18564a2abfd30a1f9146b3141)}.wp-jardim{background-image:url(/_blob/c45e75c7708fc7c6fab4df81877cdbf7)}
+.gx-row:hover{background:rgba(156,176,128,.1) !important}
+.gx-btn:hover{filter:brightness(1.12);text-decoration:none}
+.gx-in:focus{outline:none;border-color:#9CB080 !important;box-shadow:0 0 0 3px rgba(156,176,128,.25)}
+.gx-in::placeholder{color:#8A9A86}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid #9CB080;outline-offset:2px}
+.term{position:relative;padding-top:64px !important}
+.term::before{content:"\25A0 \25A0 \25A0   TERMINAL" attr(data-term);position:absolute;left:0;right:0;top:0;height:42px;display:flex;align-items:center;padding:0 16px;box-sizing:border-box;border-bottom:1.5px solid #9CB080;font-family:Pixelout,Roboto,sans-serif;font-size:14px;letter-spacing:.08em;color:#9CB080;text-shadow:0 0 6px rgba(156,176,128,.55);white-space:nowrap;overflow:hidden;pointer-events:none}
+.gx-in:focus{outline:none;border-color:#9CB080 !important;box-shadow:0 0 10px rgba(156,176,128,.4) !important;background:#111A13 !important}
+.gx-in::placeholder{color:#6F8466 !important}
+.gx-btn:hover{background:#9CB080 !important;color:#000000 !important;text-shadow:none !important}
+.tabbar{display:none}
+.ah-nav,.ah-add,.ah-name{display:none !important}
+.tabbar{display:flex}
+.mp-side{display:none !important}
+.term{padding-left:16px !important;padding-right:16px !important}
+.ph-h1{font-size:30px !important}
+
+*{text-shadow:0 1px 2px rgba(0,0,0,.55) !important}
+input,select,textarea,button,label,.tabbar a,.ah-nav a,.sx-mi{font-family:Roboto,system-ui,sans-serif !important;letter-spacing:0 !important}
+input,select{font-size:16px !important}
+button,.gx-btn{font-size:15px !important}
+.term{background-image:none !important;background-color:rgba(10,16,12,.36) !important;-webkit-backdrop-filter:blur(var(--gblur,14px)) saturate(1.5) !important;backdrop-filter:blur(var(--gblur,14px)) saturate(1.5) !important;padding:48px 14px 16px !important;border-radius:6px !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 8px rgba(156,176,128,.25) !important}
+.term::before{height:32px !important;font-size:11px !important;padding:0 12px !important}
+.ph-h1{font-size:24px !important;line-height:1.2 !important}
+.ph-title{font-size:24px !important}
+.ph-wrap{padding:10px 10px 14px !important;gap:14px !important}
+.ph-dim{background:rgba(0,0,0,var(--gdim,.22)) !important}
+.ah-root,.sx-hdr,.mp-root,.tabbar{background-color:rgba(10,16,12,.4) !important;background-image:none !important;-webkit-backdrop-filter:blur(var(--gblur,14px)) saturate(1.5) !important;backdrop-filter:blur(var(--gblur,14px)) saturate(1.5) !important}
+.ah-root{padding:6px 6px 6px 12px !important;gap:8px !important;border-radius:6px !important}
+.ah-logo{font-size:18px !important}
+.ah-sq{display:none !important}
+.mp-root{flex-wrap:nowrap !important;padding:8px 8px 14px !important;gap:8px !important;position:relative;border-radius:6px !important}
+.mp-left{flex:1 1 0 !important}
+.mp-mid{flex:0 0 auto !important}
+.mp-opt,.mp-t{display:none !important}
+.mp-disc{width:40px !important}
+.mp-prog{position:absolute !important;left:10px;right:10px;bottom:3px;max-width:none !important;width:auto !important}
+.tabbar a{font-size:11px !important;min-height:48px !important}
+.gx-cdgrid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;column-gap:14px !important;row-gap:20px !important;padding-right:0 !important}
+.ph-hide{display:none !important}
+.ph-full{flex:1 1 100% !important;max-width:100% !important;min-width:0 !important;padding-right:0 !important;box-sizing:border-box !important}
+.ph-case{max-width:220px !important;margin:0 !important}
+.ph-disc{flex:0 1 230px !important;min-width:0 !important;max-width:230px !important}
+.ph-circle{width:76px !important;height:76px !important}
+.ph-artist{width:84px !important}
+.al-row{grid-template-columns:40px minmax(0,1fr) 48px !important;padding-left:4px !important;padding-right:4px !important}
+.ph-ib{width:36px !important;height:36px !important}
+
+.cd-sticker{display:none !important}
+.tabbar{display:flex !important}
+</style>
+</helmet>
+<div class="wp-cromado" style="position: relative; min-height: 100vh; background-color: #000000; background-size: cover; background-position: center; background-attachment: fixed; color: #F1F4EE; font-family: Roboto, system-ui, sans-serif">
+  <div class="ph-dim" aria-hidden="true" style="position: absolute; inset: 0; background: rgba(0,0,0,{{dim}}); pointer-events: none"></div>
+  <div class="ph-wrap" style="position: relative; max-width: 1200px; margin: 0 auto; padding: 28px clamp(16px, 4vw, 48px) 32px; display: flex; flex-direction: column; gap: 28px">
+    <dc-import name="AppHeader" suffix="-celular" active="album" hint-size="100%,66px"></dc-import>
+    <section aria-labelledby="al-t" class="term" data-term=" | órbita baixa" style="background-color: rgba(0,0,0,.55); background-image: repeating-linear-gradient(0deg, rgba(156,176,128,.05) 0 1px, transparent 1px 3px); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); border: 1.5px solid #9CB080; box-shadow: 0 0 14px rgba(156,176,128,.35), inset 0 0 24px rgba(156,176,128,.08); border-radius: 8px; padding: clamp(24px, 4vw, 44px); display: flex; flex-wrap: wrap; align-items: center; gap: 40px">
+      <div class="ph-full" style="flex: 0 1 340px; min-width: 220px; padding-right: 140px; box-sizing: content-box"><div class="ph-case">
+        <dc-import name="CDCase" title="Órbita Baixa" artist="Kiro" cover="{{cover}}" color="#273338" playing="{{playing}}" open="{{playing}}" sticker="{{yes}}" track-number="{{trackNo}}" duration="{{total}}" on-select="{{toggleAll}}" hint-size="340px,300px"></dc-import>
+      </div></div>
+      <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+        <p style="margin: 0; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: #9CB080">Álbum</p>
+        <h1 class="ph-h1" id="al-t" style="margin: 0; font-family: Pixelout, sans-serif; font-weight: 400; font-size: clamp(36px, 5vw, 56px); line-height: 1.05">Órbita Baixa</h1>
+        <p style="margin: 0; font-size: 16px; color: #DCE4D5"><a href="Busca-celular.dc.html" style="color: #F1F4EE; font-weight: 600">Kiro</a> · 2026 · {{count}} faixas · {{total}}</p>
+        <p style="margin: 0; max-width: 520px; font-size: 15px; line-height: 1.55; color: #BAC5B4">Enviado por você em 12 de nov. de 2026. Capa e lombada personalizadas.</p>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 6px">
+          <button type="button" class="gx-btn" onClick="{{toggleAll}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 20px; border: 1.5px solid #9CB080; border-radius: 4px; background: rgba(156,176,128,.14); color: #9CB080; font-family: Pixelout, Roboto, sans-serif; font-size: 16px; letter-spacing: .04em; text-decoration: none; cursor: pointer; box-sizing: border-box; text-shadow: 0 0 6px rgba(156,176,128,.55)">
+            <sc-if value="{{playing}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"></path></svg></sc-if>
+            <sc-if value="{{paused}}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></sc-if>
+            {{playText}}
+          </button>
+          <button type="button" class="gx-btn" onClick="{{shuffleAll}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 18px; border: 1.5px solid #618764; border-radius: 4px; background: rgba(0,0,0,.4); color: #DCE4D5; font-family: Pixelout, Roboto, sans-serif; font-size: 16px; letter-spacing: .04em; text-decoration: none; cursor: pointer; box-sizing: border-box"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"></path></svg> Aleatório</button>
+          <button type="button" onClick="{{toggleLike}}" aria-pressed="{{likedStr}}" aria-label="Favoritar álbum" style="width: 44px; height: 44px; border: 0; border-radius: 4px; background: transparent; color: #DCE4D5; cursor: pointer; display: flex; align-items: center; justify-content: center; flex: none; border: 1px solid rgba(220,228,213,.22); background: rgba(0,0,0,.25); color: {{likeColor}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="{{likeFill}}" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></button>
+          <a href="Playlists-celular.dc.html" aria-label="Adicionar à playlist" style="width: 44px; height: 44px; border: 0; border-radius: 4px; background: transparent; color: #DCE4D5; cursor: pointer; display: flex; align-items: center; justify-content: center; flex: none; border: 1px solid rgba(220,228,213,.22); background: rgba(0,0,0,.25)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></a>
+          <a href="AdicionarMusicas-celular.dc.html" aria-label="Editar álbum" style="width: 44px; height: 44px; border: 0; border-radius: 4px; background: transparent; color: #DCE4D5; cursor: pointer; display: flex; align-items: center; justify-content: center; flex: none; border: 1px solid rgba(220,228,213,.22); background: rgba(0,0,0,.25)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"></path></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="fx-t" class="term" data-term=" | faixas" style="background-color: rgba(0,0,0,.55); background-image: repeating-linear-gradient(0deg, rgba(156,176,128,.05) 0 1px, transparent 1px 3px); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); border: 1.5px solid #9CB080; box-shadow: 0 0 14px rgba(156,176,128,.35), inset 0 0 24px rgba(156,176,128,.08); border-radius: 8px; padding: 20px 24px 24px">
+      <h2 id="fx-t" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Faixas</h2>
+      <div role="table" aria-label="Faixas do álbum" style="display: flex; flex-direction: column">
+        <div role="row" class="al-row" style="display: grid; grid-template-columns: 48px minmax(0, 1fr) 90px 60px; gap: 12px; align-items: center; padding: 8px 12px; border-bottom: 1px solid rgba(220,228,213,.12); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #BAC5B4">
+          <span role="columnheader">#</span><span role="columnheader">Título</span><span role="columnheader" class="ph-hide">Ouvida</span><span role="columnheader" style="text-align: right">Tempo</span>
+        </div>
+        <sc-for list="{{tracks}}" as="t" hint-placeholder-count="8">
+          <div role="row" class="gx-row al-row" style="display: grid; grid-template-columns: 48px minmax(0, 1fr) 90px 60px; gap: 12px; align-items: center; padding: 4px 12px; border-radius: 12px; background: {{t.bg}}">
+            <span role="cell"><button type="button" onClick="{{t.play}}" aria-label="{{t.playLabel}}" style="width: 40px; height: 40px; border: 0; border-radius: 4px; background: transparent; color: {{t.numColor}}; font: inherit; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums">
+              <sc-if value="{{t.isPlaying}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="display: flex; align-items: flex-end; gap: 2px; height: 14px"><span style="width: 3px; height: 60%; background: #9CB080"></span><span style="width: 3px; height: 100%; background: #9CB080"></span><span style="width: 3px; height: 40%; background: #9CB080"></span></span></sc-if>
+              <sc-if value="{{t.notPlaying}}" hint-placeholder-val="{{ true }}">{{t.n}}</sc-if>
+            </button></span>
+            <span role="cell" style="min-width: 0"><span style="display: block; font-size: 15px; font-weight: 600; color: {{t.titleColor}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{t.title}}</span><span style="display: block; font-size: 13px; color: #BAC5B4">Kiro</span></span>
+            <span role="cell" class="ph-hide" style="font-size: 13px; color: #BAC5B4; font-variant-numeric: tabular-nums">{{t.plays}}×</span>
+            <span role="cell" style="font-size: 13px; color: #BAC5B4; text-align: right; font-variant-numeric: tabular-nums">{{t.duration}}</span>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+    <div style="position: sticky; bottom: 12px; z-index: 40; display: flex; flex-direction: column; gap: 8px">
+      <dc-import name="MiniPlayer" suffix="-celular" hint-size="100%,84px"></dc-import>
+      <nav class="tabbar" aria-label="Navegação" style="gap: 4px; padding: 6px; border-radius: 8px; background-color: rgba(0,0,0,.75); background-image: repeating-linear-gradient(0deg, rgba(156,176,128,.05) 0 1px, transparent 1px 3px); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1.5px solid #9CB080; box-shadow: 0 0 14px rgba(156,176,128,.35)">
+        <a href="Selecao-celular.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 52px; justify-content: center; border-radius: 4px; text-decoration: none; font-family: Pixelout, Roboto, sans-serif; font-size: 12px; color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.5)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg>Início</a>
+        <a href="Busca-celular.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 52px; justify-content: center; border-radius: 4px; text-decoration: none; font-family: Pixelout, Roboto, sans-serif; font-size: 12px; color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.5)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14zM21 21l-4.3-4.3"></path></svg>Buscar</a>
+        <a href="AdicionarMusicas-celular.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 52px; justify-content: center; border-radius: 4px; text-decoration: none; font-family: Pixelout, Roboto, sans-serif; font-size: 12px; color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.5)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Adicionar</a>
+        <a href="Playlists-celular.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 52px; justify-content: center; border-radius: 4px; text-decoration: none; font-family: Pixelout, Roboto, sans-serif; font-size: 12px; color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.5)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h12M4 12h12M4 18h8M18 15v6M15 18h6"></path></svg>Playlists</a>
+        <a href="Perfil-celular.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 52px; justify-content: center; border-radius: 4px; text-decoration: none; font-family: Pixelout, Roboto, sans-serif; font-size: 12px; color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.5)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"></path></svg>Perfil</a>
+      </nav>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1300}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    const cov = (a, b, c) => 'radial-gradient(circle at 70% 30%, ' + c + 'cc 0 22%, transparent 22.5%), linear-gradient(' + c + '80, ' + c + '80) 10% 88% / 50% 26% no-repeat, linear-gradient(135deg, ' + a + ', ' + b + ')';
+    this.coverCss = cov('#0b1026', '#3b82f6', '#f472b6');
+    this.TR = [['Low Orbit', '2:58', 41], ['Gravidade Zero', '3:24', 18], ['Satélite', '4:02', 27], ['Poeira de Lua', '3:11', 9], ['Sinal Fraco', '2:47', 33], ['Reentrada', '3:55', 12], ['Céu de Vidro', '3:38', 21], ['Pouso', '4:20', 6]];
+    this.state = { cur: 0, playing: true, liked: false };
+  }
+  renderVals() {
+    const s = this.state;
+    const secs = (d) => { const p = d.split(':'); return (+p[0]) * 60 + (+p[1]); };
+    const tot = this.TR.reduce((a, t) => a + secs(t[1]), 0);
+    const play = (i) => this.setState(i === s.cur ? { playing: !s.playing } : { cur: i, playing: true });
+    return {
+      dim: 0.45, yes: true, cover: this.coverCss,
+      count: this.TR.length, total: Math.floor(tot / 60) + ' min ' + String(tot % 60).padStart(2, '0') + ' s',
+      trackNo: s.cur + 1,
+      playing: s.playing, paused: !s.playing, playText: s.playing ? 'Pausar' : 'Tocar',
+      toggleAll: () => this.setState({ playing: !s.playing }),
+      shuffleAll: () => this.setState({ cur: Math.floor(Math.random() * this.TR.length), playing: true }),
+      likedStr: s.liked ? 'true' : 'false', likeColor: s.liked ? '#9CB080' : '#DCE4D5', likeFill: s.liked ? 'currentColor' : 'none',
+      toggleLike: () => this.setState({ liked: !s.liked }),
+      tracks: this.TR.map(([title, duration, plays], i) => {
+        const on = i === s.cur;
+        return { title, duration, plays, n: i + 1, isPlaying: on && s.playing, notPlaying: !(on && s.playing),
+          playLabel: (on && s.playing ? 'Pausar ' : 'Tocar ') + title,
+          titleColor: on ? '#9CB080' : '#F1F4EE', numColor: on ? '#9CB080' : '#BAC5B4',
+          bg: on ? 'rgba(156,176,128,.12)' : 'transparent', play: () => play(i) };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

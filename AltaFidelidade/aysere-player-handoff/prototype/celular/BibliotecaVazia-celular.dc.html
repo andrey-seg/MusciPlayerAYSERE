@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Adicionar músicas (biblioteca vazia) (celular) — aysere.player</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"Roboto";font-weight:400;src:url(/_blob/d74c88ac8cb903319f85be9ebdff8c55) format("woff2");font-display:swap}
+@font-face{font-family:"Roboto";font-weight:500;src:url(/_blob/c8f5ce2109fba908a0c4c91d556d1782) format("woff2");font-display:swap}
+@font-face{font-family:"Roboto";font-weight:600 900;src:url(/_blob/4c13a9eb46c3924e2611255eba4a7da8) format("woff2");font-display:swap}
+@font-face{font-family:"Pixelout";src:url(/_blob/0e1b0e7c78c4954263db2e359b43fe1f) format("truetype");font-display:swap}
+body{margin:0;background:#000000}
+a{color:#9CB080;text-decoration:none}a:hover{color:#B9CBA0;text-decoration:underline}
+.wp-cromado{background-image:url(/_blob/f3f826f7eba946e3c78e1e5683c11409)}.wp-floresta{background-image:url(/_blob/4ca82d791cc6db29851f1370bc137848)}.wp-neve{background-image:url(/_blob/f3eda0f18564a2abfd30a1f9146b3141)}.wp-jardim{background-image:url(/_blob/c45e75c7708fc7c6fab4df81877cdbf7)}
+.gx-row:hover{background:rgba(156,176,128,.1) !important}
+.gx-btn:hover{filter:brightness(1.12);text-decoration:none}
+.gx-in:focus{outline:none;border-color:#9CB080 !important;box-shadow:0 0 0 3px rgba(156,176,128,.25)}
+.gx-in::placeholder{color:#8A9A86}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid #9CB080;outline-offset:2px}
+.term{position:relative;padding-top:64px !important}
+.term::before{content:"\25A0 \25A0 \25A0   TERMINAL" attr(data-term);position:absolute;left:0;right:0;top:0;height:42px;display:flex;align-items:center;padding:0 16px;box-sizing:border-box;border-bottom:1.5px solid #9CB080;font-family:Pixelout,Roboto,sans-serif;font-size:14px;letter-spacing:.08em;color:#9CB080;text-shadow:0 0 6px rgba(156,176,128,.55);white-space:nowrap;overflow:hidden;pointer-events:none}
+.gx-in:focus{outline:none;border-color:#9CB080 !important;box-shadow:0 0 10px rgba(156,176,128,.4) !important;background:#111A13 !important}
+.gx-in::placeholder{color:#6F8466 !important}
+.gx-btn:hover{background:#9CB080 !important;color:#000000 !important;text-shadow:none !important}
+.tabbar{display:none}
+.ah-nav,.ah-add,.ah-name{display:none !important}
+.tabbar{display:flex}
+.mp-side{display:none !important}
+.term{padding-left:16px !important;padding-right:16px !important}
+.ph-h1{font-size:30px !important}
+
+*{text-shadow:0 1px 2px rgba(0,0,0,.55) !important}
+input,select,textarea,button,label,.tabbar a,.ah-nav a,.sx-mi{font-family:Roboto,system-ui,sans-serif !important;letter-spacing:0 !important}
+input,select{font-size:16px !important}
+button,.gx-btn{font-size:15px !important}
+.term{background-image:none !important;background-color:rgba(10,16,12,.36) !important;-webkit-backdrop-filter:blur(var(--gblur,14px)) saturate(1.5) !important;backdrop-filter:blur(var(--gblur,14px)) saturate(1.5) !important;padding:48px 14px 16px !important;border-radius:6px !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 8px rgba(156,176,128,.25) !important}
+.term::before{height:32px !important;font-size:11px !important;padding:0 12px !important}
+.ph-h1{font-size:24px !important;line-height:1.2 !important}
+.ph-title{font-size:24px !important}
+.ph-wrap{padding:10px 10px 14px !important;gap:14px !important}
+.ph-dim{background:rgba(0,0,0,var(--gdim,.22)) !important}
+.ah-root,.sx-hdr,.mp-root,.tabbar{background-color:rgba(10,16,12,.4) !important;background-image:none !important;-webkit-backdrop-filter:blur(var(--gblur,14px)) saturate(1.5) !important;backdrop-filter:blur(var(--gblur,14px)) saturate(1.5) !important}
+.ah-root{padding:6px 6px 6px 12px !important;gap:8px !important;border-radius:6px !important}
+.ah-logo{font-size:18px !important}
+.ah-sq{display:none !important}
+.mp-root{flex-wrap:nowrap !important;padding:8px 8px 14px !important;gap:8px !important;position:relative;border-radius:6px !important}
+.mp-left{flex:1 1 0 !important}
+.mp-mid{flex:0 0 auto !important}
+.mp-opt,.mp-t{display:none !important}
+.mp-disc{width:40px !important}
+.mp-prog{position:absolute !important;left:10px;right:10px;bottom:3px;max-width:none !important;width:auto !important}
+.tabbar a{font-size:11px !important;min-height:48px !important}
+.gx-cdgrid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;column-gap:14px !important;row-gap:20px !important;padding-right:0 !important}
+.ph-hide{display:none !important}
+.ph-full{flex:1 1 100% !important;max-width:100% !important;min-width:0 !important;padding-right:0 !important;box-sizing:border-box !important}
+.ph-case{max-width:220px !important;margin:0 !important}
+.ph-disc{flex:0 1 230px !important;min-width:0 !important;max-width:230px !important}
+.ph-circle{width:76px !important;height:76px !important}
+.ph-artist{width:84px !important}
+.al-row{grid-template-columns:40px minmax(0,1fr) 48px !important;padding-left:4px !important;padding-right:4px !important}
+.ph-ib{width:36px !important;height:36px !important}
+
+.cd-sticker{display:none !important}
+.tabbar{display:flex !important}
+</style>
+</helmet>
+<div class="wp-cromado" style="position: relative; min-height: 100vh; background-color: #000000; background-size: cover; background-position: center; background-attachment: fixed; color: #F1F4EE; font-family: Roboto, system-ui, sans-serif">
+  <div class="ph-dim" aria-hidden="true" style="position: absolute; inset: 0; background: rgba(0,0,0,{{dim}}); pointer-events: none"></div>
+  <div class="ph-wrap" style="position: relative; max-width: 1200px; margin: 0 auto; padding: 28px clamp(16px, 4vw, 48px) 32px; display: flex; flex-direction: column; gap: 28px">
+    <dc-import name="AppHeader" suffix="-celular" active="nenhum" hint-size="100%,66px"></dc-import>
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <a href="Selecao-celular.dc.html" style="display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: #DCE4D5"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg> Voltar à coleção</a>
+      <h1 class="ph-h1" style="margin: 0; font-family: Pixelout, sans-serif; font-weight: 400; font-size: 40px; line-height: 1.1">Adicionar músicas</h1>
+      <p style="margin: 0; font-size: 16px; color: #DCE4D5">Envie seus arquivos e monte o CD de cada faixa antes de salvar na coleção.</p>
+    </div>
+
+    <sc-if value="{{showEmpty}}" hint-placeholder-val="{{ false }}">
+    <section aria-labelledby="vz-t" onDragOver="{{dragOver}}" onDragLeave="{{dragLeave}}" onDrop="{{drop}}" class="term" data-term=" | sua estante está vazia" style="background-color: rgba(0,0,0,.55); background-image: repeating-linear-gradient(0deg, rgba(156,176,128,.05) 0 1px, transparent 1px 3px); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); border: 1.5px solid #9CB080; box-shadow: 0 0 14px rgba(156,176,128,.35), inset 0 0 24px rgba(156,176,128,.08); border-radius: 8px; border-style: {{dzStyle}}; padding: clamp(28px, 6vw, 64px) clamp(18px, 4vw, 56px); display: flex; flex-direction: column; align-items: center; gap: 26px; text-align: center">
+      <div aria-hidden="true" style="position: relative; width: min(240px, 60vw); aspect-ratio: 142 / 125; border-radius: 6px; background: rgba(220,232,236,.10); border: 1.5px solid rgba(220,232,236,.35); box-shadow: inset 0 0 0 6px rgba(220,232,236,.05), 0 20px 40px rgba(0,0,0,.35)">
+        <span style="position: absolute; left: 0; top: 0; bottom: 0; width: 6.3%; background: rgba(156,176,128,.35); border-right: 1px solid rgba(220,232,236,.35)"></span>
+        <span style="position: absolute; left: 11.85%; top: 2.4%; width: 83.8%; aspect-ratio: 1 / 1; border-radius: 50%; border: 2px dashed rgba(156,176,128,.6)"></span>
+        <span style="position: absolute; left: 44%; top: 39%; width: 20%; aspect-ratio: 1 / 1; border-radius: 50%; border: 1.5px solid rgba(220,232,236,.35)"></span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px; max-width: 520px">
+        <h2 id="vz-t" style="margin: 0; font-family: Pixelout, sans-serif; font-weight: 400; font-size: 34px; line-height: 1.1; color: #F1F4EE" class="ph-h1">Sua estante está vazia</h2>
+        <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #DCE4D5">Arraste seus arquivos de áudio para cá ou escolha no computador. Cada música vira um CD, com capa e lombada do seu jeito.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px">
+        <label class="gx-btn" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 20px; border: 1.5px solid #9CB080; border-radius: 4px; background: rgba(156,176,128,.14); color: #9CB080; font-family: Pixelout, Roboto, sans-serif; font-size: 16px; letter-spacing: .04em; text-decoration: none; cursor: pointer; box-sizing: border-box; text-shadow: 0 0 6px rgba(156,176,128,.55); position: relative"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg> Escolher arquivos<input type="file" multiple accept="audio/*,.mp3,.flac,.wav,.m4a" onChange="{{pickFiles}}" style="position: absolute; inset: 0; opacity: 0; cursor: pointer"></label>
+        <label class="gx-btn" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 18px; border: 1.5px solid #618764; border-radius: 4px; background: rgba(0,0,0,.4); color: #DCE4D5; font-family: Pixelout, Roboto, sans-serif; font-size: 16px; letter-spacing: .04em; text-decoration: none; cursor: pointer; box-sizing: border-box; position: relative"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"></path></svg> Importar uma pasta<input type="file" multiple webkitdirectory="" onChange="{{pickFiles}}" style="position: absolute; inset: 0; opacity: 0; cursor: pointer"></label>
+      </div>
+      <p style="margin: 0; font-size: 13px; color: #BAC5B4">MP3, FLAC, WAV ou M4A · até 200 MB por arquivo</p>
+      <ol style="list-style: none; margin: 8px 0 0; padding: 0; width: 100%; display: flex; flex-wrap: wrap; gap: 12px; text-align: left">
+        <li style="flex: 1 1 200px; display: flex; gap: 12px; padding: 16px; border-radius: 6px; background: rgba(0,0,0,.25); border: 1px solid rgba(220,228,213,.12)"><span style="font-family: Pixelout, sans-serif; color: #9CB080; font-size: 18px">1</span><span><b style="display: block; font-size: 15px">Envie os arquivos</b><span style="font-size: 13px; color: #BAC5B4">Pode mandar vários de uma vez.</span></span></li>
+        <li style="flex: 1 1 200px; display: flex; gap: 12px; padding: 16px; border-radius: 6px; background: rgba(0,0,0,.25); border: 1px solid rgba(220,228,213,.12)"><span style="font-family: Pixelout, sans-serif; color: #9CB080; font-size: 18px">2</span><span><b style="display: block; font-size: 15px">Monte cada CD</b><span style="font-size: 13px; color: #BAC5B4">Capa e cor da lombada. Título e artista vêm do arquivo.</span></span></li>
+        <li style="flex: 1 1 200px; display: flex; gap: 12px; padding: 16px; border-radius: 6px; background: rgba(0,0,0,.25); border: 1px solid rgba(220,228,213,.12)"><span style="font-family: Pixelout, sans-serif; color: #9CB080; font-size: 18px">3</span><span><b style="display: block; font-size: 15px">Salve na coleção</b><span style="font-size: 13px; color: #BAC5B4">Seus CDs aparecem no Início, prontos para tocar.</span></span></li>
+      </ol>
+    </section>
+    </sc-if>
+    <sc-if value="{{hasContent}}" hint-placeholder-val="{{ true }}">
+    <div style="display: flex; flex-direction: column; gap: 28px">
+    <label onDragOver="{{dragOver}}" onDragLeave="{{dragLeave}}" onDrop="{{drop}}" style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: clamp(24px, 6vw, 44px) 20px; text-align: center; cursor: pointer; background-color: rgba(0,0,0,.55); background-image: repeating-linear-gradient(0deg, rgba(156,176,128,.05) 0 1px, transparent 1px 3px); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); border: 1.5px solid #9CB080; box-shadow: 0 0 14px rgba(156,176,128,.35), inset 0 0 24px rgba(156,176,128,.08); border-radius: 8px; border: 2px dashed {{dzBorder}}; background-color: {{dzBg}}">
+      <span style="width: 64px; height: 64px; border-radius: 4px; background: rgba(156,176,128,.18); color: #9CB080; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"></path></svg></span>
+      <span style="font-size: 18px; font-weight: 600">Arraste seus arquivos de áudio aqui</span>
+      <span style="font-size: 15px; color: #DCE4D5">ou <span style="color: #9CB080; text-decoration: underline">escolha no computador</span></span>
+      <span style="font-size: 13px; color: #BAC5B4">MP3, FLAC, WAV ou M4A · até 200 MB por arquivo</span>
+      <input type="file" multiple accept="audio/*,.mp3,.flac,.wav,.m4a" onChange="{{pickFiles}}" aria-label="Escolher arquivos de áudio" style="position: absolute; inset: 0; opacity: 0; cursor: pointer">
+    </label>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+      <section aria-labelledby="fila-t" class="term" data-term=" | fila de envio" style="flex: 1 1 380px; min-width: 0; background-color: rgba(0,0,0,.55); background-image: repeating-linear-gradient(0deg, rgba(156,176,128,.05) 0 1px, transparent 1px 3px); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); border: 1.5px solid #9CB080; box-shadow: 0 0 14px rgba(156,176,128,.35), inset 0 0 24px rgba(156,176,128,.08); border-radius: 8px; padding: 24px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px">
+          <h2 id="fila-t" style="margin: 0; font-family: Pixelout, Roboto, sans-serif; font-weight: 400; font-size: 18px; letter-spacing: 0.04em; color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.5)">Fila de envio</h2>
+          <span style="font-size: 13px; color: #BAC5B4">{{summary}}</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <sc-for list="{{items}}" as="it" hint-placeholder-count="3">
+            <div style="display: flex; align-items: center; gap: 4px; border-radius: 14px; background: {{it.bg}}; border: 1px solid {{it.border}}">
+              <button type="button" class="gx-row" onClick="{{it.pick}}" aria-pressed="{{it.pressed}}" style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 0; border-radius: 14px; background: transparent; color: #F1F4EE; font: inherit; text-align: left; cursor: pointer">
+                <span aria-hidden="true" style="width: 42px; height: 42px; flex: none; border-radius: 8px; background: {{it.coverBg}}; box-shadow: inset 4px 0 0 {{it.color}}"></span>
+                <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px">
+                  <span style="font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{it.title}}</span>
+                  <span style="font-size: 12px; color: #BAC5B4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{it.file}}</span>
+                  <sc-if value="{{it.isUp}}" hint-placeholder-val="{{ false }}">
+                    <span role="progressbar" aria-label="Enviando" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{it.progress}}" style="display: block; height: 4px; border-radius: 4px; background: rgba(156,176,128,.2)"><span style="display: block; width: {{it.pctCss}}; height: 100%; border-radius: 4px; background: #9CB080; transition: width 400ms"></span></span>
+                  </sc-if>
+                </span>
+                <span style="flex: none; font-size: 12px; color: {{it.statusColor}}; display: flex; align-items: center; gap: 4px">
+                  <sc-if value="{{it.isDone}}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></sc-if>
+                  <sc-if value="{{it.isErr}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v5M12 16.5v.5M10.3 3.9 2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg></sc-if>
+                  {{it.status}}
+                </span>
+              </button>
+              <button type="button" onClick="{{it.remove}}" aria-label="{{it.removeLabel}}" style="width: 44px; height: 44px; border: 0; border-radius: 4px; background: transparent; color: #DCE4D5; cursor: pointer; display: flex; align-items: center; justify-content: center; flex: none; color: #BAC5B4"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+            </div>
+          </sc-for>
+          <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+            <p style="margin: 0; padding: 18px; border-radius: 14px; background: rgba(0,0,0,.25); font-size: 14px; color: #BAC5B4; text-align: center">Nenhum arquivo na fila ainda.</p>
+          </sc-if>
+        </div>
+      </section>
+
+      <section aria-labelledby="det-t" class="term" data-term=" | detalhes da faixa" style="flex: 1.3 1 460px; min-width: 0; background-color: rgba(0,0,0,.55); background-image: repeating-linear-gradient(0deg, rgba(156,176,128,.05) 0 1px, transparent 1px 3px); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); border: 1.5px solid #9CB080; box-shadow: 0 0 14px rgba(156,176,128,.35), inset 0 0 24px rgba(156,176,128,.08); border-radius: 8px; padding: 24px">
+        <h2 id="det-t" style="margin: 0; font-family: Pixelout, Roboto, sans-serif; font-weight: 400; font-size: 18px; letter-spacing: 0.04em; color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.5); margin-bottom: 18px">Detalhes da faixa</h2>
+        <sc-if value="{{selErr}}" hint-placeholder-val="{{ false }}">
+          <div role="alert" style="display: flex; flex-direction: column; gap: 12px; padding: 20px; border-radius: 16px; background: rgba(224,133,122,.12); border: 1px solid rgba(224,133,122,.5)">
+            <p style="margin: 0; display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 600; color: #F0B2A8"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v5M12 16.5v.5M10.3 3.9 2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg> Não foi possível ler este arquivo</p>
+            <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #DCE4D5">“{{sel.file}}” não é um áudio suportado. Use MP3, FLAC, WAV ou M4A.</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px">
+              <label class="gx-btn" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 20px; border: 1.5px solid #9CB080; border-radius: 4px; background: rgba(156,176,128,.14); color: #9CB080; font-family: Pixelout, Roboto, sans-serif; font-size: 16px; letter-spacing: .04em; text-decoration: none; cursor: pointer; box-sizing: border-box; text-shadow: 0 0 6px rgba(156,176,128,.55); position: relative">Escolher outro arquivo<input type="file" accept="audio/*" onChange="{{replaceFile}}" style="position: absolute; inset: 0; opacity: 0; cursor: pointer"></label>
+              <button type="button" class="gx-btn" onClick="{{removeSel}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 18px; border: 1.5px solid #618764; border-radius: 4px; background: rgba(0,0,0,.4); color: #DCE4D5; font-family: Pixelout, Roboto, sans-serif; font-size: 16px; letter-spacing: .04em; text-decoration: none; cursor: pointer; box-sizing: border-box">Remover da fila</button>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{selOk}}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; flex-wrap: wrap; gap: 28px">
+            <div style="flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+              <div style="display: flex; flex-direction: column; gap: 6px"><label for="f-t" style="font-family: Pixelout, Roboto, sans-serif; font-size: 15px; color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.45)">Título</label><input id="f-t" class="gx-in" value="{{sel.title}}" onChange="{{setTitle}}" style="height: 46px; padding: 0 14px; border-radius: 4px; border: 1.5px solid #618764; background: #0B100C; color: #DCE4D5; font-family: Pixelout, Roboto, sans-serif; font-size: 16px; box-sizing: border-box; width: 100%; caret-color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.45)"></div>
+              <div style="display: flex; flex-direction: column; gap: 6px"><label for="f-a" style="font-family: Pixelout, Roboto, sans-serif; font-size: 15px; color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.45)">Artista</label><input id="f-a" class="gx-in" value="{{sel.artist}}" onChange="{{setArtist}}" style="height: 46px; padding: 0 14px; border-radius: 4px; border: 1.5px solid #618764; background: #0B100C; color: #DCE4D5; font-family: Pixelout, Roboto, sans-serif; font-size: 16px; box-sizing: border-box; width: 100%; caret-color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.45)"></div>
+              <div style="display: flex; gap: 12px">
+                <div style="flex: 2; display: flex; flex-direction: column; gap: 6px"><label for="f-al" style="font-family: Pixelout, Roboto, sans-serif; font-size: 15px; color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.45)">Álbum</label><input id="f-al" class="gx-in" value="{{sel.album}}" onChange="{{setAlbum}}" placeholder="Opcional" style="height: 46px; padding: 0 14px; border-radius: 4px; border: 1.5px solid #618764; background: #0B100C; color: #DCE4D5; font-family: Pixelout, Roboto, sans-serif; font-size: 16px; box-sizing: border-box; width: 100%; caret-color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.45)"></div>
+                <div style="flex: 1; display: flex; flex-direction: column; gap: 6px"><label for="f-y" style="font-family: Pixelout, Roboto, sans-serif; font-size: 15px; color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.45)">Ano</label><input id="f-y" class="gx-in" inputmode="numeric" value="{{sel.year}}" onChange="{{setYear}}" style="height: 46px; padding: 0 14px; border-radius: 4px; border: 1.5px solid #618764; background: #0B100C; color: #DCE4D5; font-family: Pixelout, Roboto, sans-serif; font-size: 16px; box-sizing: border-box; width: 100%; caret-color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.45)"></div>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 8px">
+                <span style="font-family: Pixelout, Roboto, sans-serif; font-size: 15px; color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.45)">Capa</span>
+                <label class="gx-btn" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 18px; border: 1.5px solid #618764; border-radius: 4px; background: rgba(0,0,0,.4); color: #DCE4D5; font-family: Pixelout, Roboto, sans-serif; font-size: 16px; letter-spacing: .04em; text-decoration: none; cursor: pointer; box-sizing: border-box; position: relative; align-self: flex-start"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"></path></svg> {{coverLabel}}<input type="file" accept="image/*" onChange="{{pickCover}}" style="position: absolute; inset: 0; opacity: 0; cursor: pointer"></label>
+                <span style="font-size: 12px; color: #BAC5B4">Imagem quadrada, de preferência 600 × 600 px.</span>
+              </div>
+              <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 8px">
+                <legend style="font-family: Pixelout, Roboto, sans-serif; font-size: 15px; color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.45); margin-bottom: 8px">Cor da lombada</legend>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px">
+                  <sc-for list="{{swatches}}" as="sw" hint-placeholder-count="8">
+                    <button type="button" onClick="{{sw.pick}}" aria-pressed="{{sw.pressed}}" aria-label="{{sw.name}}" style="width: 34px; height: 34px; border-radius: 4px; border: 2px solid {{sw.ring}}; background: {{sw.c}}; cursor: pointer; padding: 0"></button>
+                  </sc-for>
+                </div>
+              </fieldset>
+            </div>
+            <div class="ph-full" style="flex: 0 1 250px; min-width: 200px; display: flex; flex-direction: column; gap: 10px; padding-right: 90px"><div class="ph-case" style="width: 100%; display: flex; flex-direction: column; gap: 10px">
+              <span style="font-family: Pixelout, Roboto, sans-serif; font-size: 15px; color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.45)">Prévia</span>
+              <dc-import name="CDCase" title="{{sel.title}}" artist="{{sel.artist}}" cover="{{sel.cover}}" color="{{sel.color}}" sticker="{{yes}}" track-number="{{sel.n}}" duration="{{sel.duration}}" year="{{sel.year}}" hint-size="100%,210px"></dc-import>
+              <span style="font-size: 12px; color: #BAC5B4; margin-top: 18px">Passe o mouse para ver o disco.</span>
+            </div></div>
+          </div>
+        </sc-if>
+      </section>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px">
+      <a href="Selecao-celular.dc.html" class="gx-btn" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 18px; border: 1.5px solid #618764; border-radius: 4px; background: rgba(0,0,0,.4); color: #DCE4D5; font-family: Pixelout, Roboto, sans-serif; font-size: 16px; letter-spacing: .04em; text-decoration: none; cursor: pointer; box-sizing: border-box">Cancelar</a>
+      <a href="Selecao-celular.dc.html" class="gx-btn" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 20px; border: 1.5px solid #9CB080; border-radius: 4px; background: rgba(156,176,128,.14); color: #9CB080; font-family: Pixelout, Roboto, sans-serif; font-size: 16px; letter-spacing: .04em; text-decoration: none; cursor: pointer; box-sizing: border-box; text-shadow: 0 0 6px rgba(156,176,128,.55)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg> {{saveLabel}}</a>
+    </div>
+    </div>
+    </sc-if>
+    <div style="position: sticky; bottom: 12px; z-index: 40; display: flex; flex-direction: column; gap: 8px">
+      <nav class="tabbar" aria-label="Navegação" style="gap: 4px; padding: 6px; border-radius: 8px; background-color: rgba(0,0,0,.75); background-image: repeating-linear-gradient(0deg, rgba(156,176,128,.05) 0 1px, transparent 1px 3px); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1.5px solid #9CB080; box-shadow: 0 0 14px rgba(156,176,128,.35)">
+        <a href="Selecao-celular.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 52px; justify-content: center; border-radius: 4px; text-decoration: none; font-family: Pixelout, Roboto, sans-serif; font-size: 12px; color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.5)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg>Início</a>
+        <a href="Busca-celular.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 52px; justify-content: center; border-radius: 4px; text-decoration: none; font-family: Pixelout, Roboto, sans-serif; font-size: 12px; color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.5)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14zM21 21l-4.3-4.3"></path></svg>Buscar</a>
+        <a href="AdicionarMusicas-celular.dc.html" aria-current="page" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 52px; justify-content: center; border-radius: 4px; text-decoration: none; font-family: Pixelout, Roboto, sans-serif; font-size: 12px; background: #9CB080; color: #000000"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Adicionar</a>
+        <a href="Playlists-celular.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 52px; justify-content: center; border-radius: 4px; text-decoration: none; font-family: Pixelout, Roboto, sans-serif; font-size: 12px; color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.5)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h12M4 12h12M4 18h8M18 15v6M15 18h6"></path></svg>Playlists</a>
+        <a href="Perfil-celular.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 52px; justify-content: center; border-radius: 4px; text-decoration: none; font-family: Pixelout, Roboto, sans-serif; font-size: 12px; color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.5)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"></path></svg>Perfil</a>
+      </nav>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"bibliotecaVazia":{"editor":"boolean","default":true,"section":"Estados"},"$preview":{"width":390,"height":1400}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    const cov = (a, b, c) => 'radial-gradient(circle at 70% 30%, ' + c + 'cc 0 22%, transparent 22.5%), linear-gradient(' + c + '80, ' + c + '80) 10% 88% / 50% 26% no-repeat, linear-gradient(135deg, ' + a + ', ' + b + ')';
+    this.cov = cov;
+    this.OK = /\.(mp3|flac|wav|m4a)$/i;
+    this.uid = 4;
+    const libEmpty = p.bibliotecaVazia ?? true;
+    this.state = {
+      sel: 0, drag: false, libEmpty,
+      items: libEmpty ? [] : [
+        { id: 1, file: 'mare-alta.mp3', title: 'Maré Alta', artist: 'Lua Norte', album: 'Costa', year: '2026', color: '#618764', coverUrl: null, base: cov('#0e7490', '#273338', '#9CB080'), status: 'done', progress: 100, duration: '3:48' },
+        { id: 2, file: 'faixa-02.flac', title: 'Faixa 02', artist: 'Artista desconhecido', album: '', year: '2026', color: '#2B5748', coverUrl: null, base: cov('#273338', '#000000', '#618764'), status: 'up', progress: 64, duration: '4:12' },
+        { id: 3, file: 'gravacao.mov', title: 'gravacao', artist: '', album: '', year: '', color: '#273338', coverUrl: null, base: 'none', status: 'err', progress: 0, duration: '' }
+      ]
+    };
+  }
+  componentDidMount() {
+    this.timer = setInterval(() => {
+      const items = this.state.items;
+      if (!items.some((x) => x.status === 'up')) return;
+      this.setState({ items: items.map((x) => x.status !== 'up' ? x : (x.progress >= 93 ? { ...x, progress: 100, status: 'done' } : { ...x, progress: x.progress + 7 })) });
+    }, 600);
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+  addFiles(list) {
+    const pal = ['#618764', '#2B5748', '#9CB080', '#273338'];
+    const add = Array.from(list || []).map((f) => {
+      const ok = this.OK.test(f.name) || (f.type || '').indexOf('audio/') === 0;
+      const base = f.name.replace(/\.[^.]+$/, '');
+      const nice = base.replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim();
+      const id = this.uid++;
+      return { id, file: f.name, title: nice ? nice[0].toUpperCase() + nice.slice(1) : 'Sem título', artist: ok ? 'Artista desconhecido' : '', album: '', year: '2026', color: pal[id % 4], coverUrl: null, base: ok ? this.cov('#273338', '#000000', '#9CB080') : 'none', status: ok ? 'up' : 'err', progress: 0, duration: '' };
+    });
+    if (!add.length) return;
+    const items = this.state.items.concat(add);
+    this.setState({ items, sel: items.length - add.length });
+  }
+  patch(field, value) {
+    const s = this.state;
+    this.setState({ items: s.items.map((x, i) => i === s.sel ? { ...x, [field]: value } : x) });
+  }
+  renderVals() {
+    const s = this.state;
+    const items = s.items;
+    const sel = items[Math.min(s.sel, items.length - 1)] || null;
+    const SW = [['#9CB080', 'Sálvia'], ['#618764', 'Verde'], ['#2B5748', 'Verde profundo'], ['#273338', 'Ardósia'], ['#E0857A', 'Coral'], ['#7FA7C9', 'Azul'], ['#C9A86A', 'Areia'], ['#B08AC0', 'Lilás']];
+    const done = items.filter((x) => x.status === 'done').length;
+    const up = items.filter((x) => x.status === 'up').length;
+    const err = items.filter((x) => x.status === 'err').length;
+    const remove = (id) => {
+      const next = s.items.filter((x) => x.id !== id);
+      this.setState({ items: next, sel: Math.max(0, Math.min(s.sel, next.length - 1)) });
+    };
+    return {
+      dim: 0.4, yes: true,
+      showEmpty: items.length === 0 && s.libEmpty,
+      hasContent: !(items.length === 0 && s.libEmpty),
+      dzStyle: s.drag ? 'dashed' : 'solid',
+      dzBorder: s.drag ? '#9CB080' : 'rgba(156,176,128,.55)',
+      dzBg: s.drag ? 'rgba(156,176,128,.16)' : 'rgba(39,51,56,.42)',
+      dragOver: (e) => { e.preventDefault(); if (!s.drag) this.setState({ drag: true }); },
+      dragLeave: () => this.setState({ drag: false }),
+      drop: (e) => { e.preventDefault(); this.setState({ drag: false }); this.addFiles(e.dataTransfer && e.dataTransfer.files); },
+      pickFiles: (e) => { this.addFiles(e.target.files); e.target.value = ''; },
+      summary: done + ' prontas · ' + up + ' enviando' + (err ? ' · ' + err + ' com erro' : ''),
+      empty: items.length === 0,
+      items: items.map((x, i) => ({
+        ...x,
+        pressed: i === s.sel ? 'true' : 'false',
+        bg: i === s.sel ? 'rgba(156,176,128,.14)' : 'rgba(0,0,0,.22)',
+        border: x.status === 'err' ? 'rgba(224,133,122,.55)' : (i === s.sel ? 'rgba(156,176,128,.5)' : 'transparent'),
+        coverBg: x.coverUrl ? 'url(' + x.coverUrl + ') center / cover no-repeat' : (x.base === 'none' ? 'rgba(224,133,122,.2)' : x.base),
+        isUp: x.status === 'up', isDone: x.status === 'done', isErr: x.status === 'err',
+        status: x.status === 'up' ? x.progress + '%' : (x.status === 'done' ? 'Pronta' : 'Erro'),
+        statusColor: x.status === 'err' ? '#F0B2A8' : (x.status === 'done' ? '#9CB080' : '#DCE4D5'),
+        pctCss: x.progress + '%',
+        removeLabel: 'Remover ' + x.file,
+        pick: () => this.setState({ sel: i }),
+        remove: () => remove(x.id)
+      })),
+      selErr: !!sel && sel.status === 'err',
+      selOk: !!sel && sel.status !== 'err',
+      sel: sel ? { ...sel, cover: sel.coverUrl ? 'url(' + sel.coverUrl + ') center / cover no-repeat' : sel.base, n: s.sel + 1, duration: sel.duration || '' } : { title: '', artist: '', cover: 'none', color: '#618764', n: 1 },
+      setTitle: (e) => this.patch('title', e.target.value),
+      setArtist: (e) => this.patch('artist', e.target.value),
+      setAlbum: (e) => this.patch('album', e.target.value),
+      setYear: (e) => this.patch('year', e.target.value.replace(/[^0-9]/g, '').slice(0, 4)),
+      coverLabel: sel && sel.coverUrl ? 'Trocar capa' : 'Enviar capa',
+      pickCover: (e) => { const f = e.target.files && e.target.files[0]; if (f) this.patch('coverUrl', URL.createObjectURL(f)); },
+      replaceFile: (e) => { const f = e.target.files && e.target.files[0]; if (!f || !sel) return; const keep = s.sel; this.setState({ items: s.items.filter((x) => x.id !== sel.id) }, () => { this.addFiles([f]); }); },
+      removeSel: () => sel && remove(sel.id),
+      swatches: SW.map(([c, name]) => ({ c, name, pressed: sel && sel.color === c ? 'true' : 'false', ring: sel && sel.color === c ? '#F1F4EE' : 'rgba(220,228,213,.2)', pick: () => this.patch('color', c) })),
+      saveLabel: 'Salvar ' + done + (done === 1 ? ' música' : ' músicas') + ' na coleção'
+    };
+  }
+}
+</script>
+</body>
+</html>

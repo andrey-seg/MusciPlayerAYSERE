@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Login — aysere.player</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;display=swap">
+<style>
+@font-face{font-family:"Roboto";font-weight:400;src:url(/_blob/d74c88ac8cb903319f85be9ebdff8c55) format("woff2");font-display:swap}
+@font-face{font-family:"Roboto";font-weight:500;src:url(/_blob/c8f5ce2109fba908a0c4c91d556d1782) format("woff2");font-display:swap}
+@font-face{font-family:"Roboto";font-weight:600 900;src:url(/_blob/4c13a9eb46c3924e2611255eba4a7da8) format("woff2");font-display:swap}
+@font-face{font-family:"Pixelout";src:url(/_blob/0e1b0e7c78c4954263db2e359b43fe1f) format("truetype");font-display:swap}
+body{margin:0;background:#000000}
+a{color:#9CB080;text-decoration:none}a:hover{color:#B9CBA0;text-decoration:underline}
+.fx-row{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 12px;border-radius:4px}
+.fx-input{flex:1;min-width:0;height:44px;padding:0 12px;box-sizing:border-box;border:1.5px solid #618764;border-radius:4px;background:#0B100C;color:#DCE4D5;font:inherit;font-size:16px;caret-color:#9CB080;text-shadow:0 0 6px rgba(156,176,128,.45)}
+.fx-input:hover{border-color:#7F9C72}.fx-input:focus{outline:none;border-color:#9CB080;background:#111A13;box-shadow:0 0 10px rgba(156,176,128,.4)}.fx-input::placeholder{color:#6F8466}
+.fx-btn:hover{background:#9CB080 !important;color:#000 !important;text-decoration:none !important}
+.fx-check{width:18px;height:18px;accent-color:#9CB080}
+.fx-btn:focus-visible,.fx-eye:focus-visible{outline:1px solid #9CB080;outline-offset:2px}
+.fx-blink{animation:fxb 1.05s steps(1) infinite}
+@keyframes fxb{50%{opacity:0}}
+
+
+@media (prefers-reduced-motion:reduce){.fx-blink{animation:none}}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: #000000; color: #F1F4EE; font-family: Roboto, system-ui, sans-serif">
+
+  <main style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 48px; padding: 40px clamp(24px, 6vw, 96px); box-sizing: border-box">
+    <div class="lg-wrap" style="position: relative; width: 410px; max-width: 100%; height: 86px; margin: -12px 0 0 -12px">
+      <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">aysere.player</span>
+      <canvas ref="{{setLogo}}" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas>
+    </div>
+
+    <form onSubmit="{{submit}}" style="font-family: Pixelout, Roboto, system-ui, sans-serif; font-synthesis: none; width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 24px">
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <h1 class="ph-h1" style="margin: 0; font-family: Pixelout, 'Space Grotesk', sans-serif; font-weight: 400; font-size: 40px; line-height: 1.1; letter-spacing: -0.02em">Entrar</h1>
+        <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #BAC5B4">Sua biblioteca, suas playlists, de onde você parou.</p>
+      </div>
+
+      <div style="border: 1.5px solid #9CB080; border-radius: 6px; background-color: #000000; background-image: repeating-linear-gradient(0deg, rgba(156,176,128,.05) 0 1px, transparent 1px 3px); box-shadow: 0 0 14px rgba(156,176,128,.35), inset 0 0 24px rgba(156,176,128,.08); color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.55)">
+        <div style="display: flex; align-items: center; gap: 14px; padding: 10px 14px; border-bottom: 1.5px solid #9CB080">
+          <div aria-hidden="true" style="display: flex; gap: 6px"><span style="width: 9px; height: 9px; background: #9CB080"></span><span style="width: 9px; height: 9px; background: #9CB080"></span><span style="width: 9px; height: 9px; background: #9CB080"></span></div>
+          <span style="font-size: 14px; letter-spacing: 0.08em">TERMINAL</span><span class="fx-blink" aria-hidden="true" style="font-size: 14px">|</span>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 6px; padding: 18px 14px 20px">
+          <p class="fx-term-p" style="margin: 0 0 6px; padding: 0 12px; font-size: 16px">$ aysere.player --login</p>
+
+          <div class="fx-row">
+            <label for="email" style="width: 78px; flex: none; font-size: 16px; white-space: nowrap">&gt; email:</label>
+            <input id="email" class="fx-input" type="email" autocomplete="email" placeholder="voce@email.com" style="border-color: {{errBorder}}">
+          </div>
+
+          <div class="fx-row">
+            <label for="senha" style="width: 78px; flex: none; font-size: 16px; white-space: nowrap">&gt; senha:</label>
+            <input id="senha" class="fx-input" type="{{pwType}}" autocomplete="current-password" placeholder="********" style="border-color: {{errBorder}}">
+            <button type="button" class="fx-eye" onClick="{{togglePw}}" aria-label="{{pwLabel}}" style="flex: none; width: 44px; height: 44px; margin-left: -4px; border: 0; border-radius: 4px; background: transparent; color: #9CB080; cursor: pointer; display: flex; align-items: center; justify-content: center">
+              <sc-if value="{{showPw}}" hint-placeholder-val="{{ false }}">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A9.8 9.8 0 0 1 12 5c6 0 10 7 10 7a17 17 0 0 1-3.2 3.9M6.6 6.6C3.8 8.4 2 12 2 12s4 7 10 7c1.6 0 3-.4 4.3-1.1M9.9 9.9a3 3 0 0 0 4.2 4.2"></path></svg>
+              </sc-if>
+              <sc-if value="{{hidePwIcon}}" hint-placeholder-val="{{ true }}">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              </sc-if>
+            </button>
+          </div>
+
+          <sc-if value="{{erro}}" hint-placeholder-val="{{ false }}">
+            <p role="alert" style="margin: 4px 0 0; padding: 0 12px; font-size: 14px; color: #E0857A; text-shadow: 0 0 6px rgba(224,133,122,.45)">! email ou senha incorretos. tente de novo.</p>
+          </sc-if>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 14px 12px 0">
+            <a href="Selecao.dc.html" class="fx-btn" style="display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border: 1.5px solid #9CB080; border-radius: 4px; background: transparent; color: #9CB080; font: inherit; font-size: 16px; letter-spacing: 0.06em; cursor: pointer; text-shadow: inherit; text-decoration: none; box-sizing: border-box">[ ENTRAR ]</a>
+            <a href="RecuperarSenha.dc.html" style="font-size: 14px">esqueci minha senha</a>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <p style="margin: 0; font-size: 14px; color: #BAC5B4">Ainda não tem conta? <a href="Cadastro.dc.html">Criar conta</a></p>
+    </form>
+
+    <p style="margin: 0; font-size: 13px; color: #AAB6A6">© 2026 aysere.player · <a href="#" style="color: #BAC5B4">Privacidade</a> · <a href="#" style="color: #BAC5B4">Termos</a></p>
+  </main>
+
+  <section class="mo-panel" aria-label="Efeito visual: mosaico holográfico" style="flex: 1.35 1 560px; min-width: 0; min-height: 360px; position: relative; overflow: hidden; background: #000000; border-left: 1px solid #2B5748">
+    <canvas ref="{{setCanvas}}" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: crosshair"></canvas>
+    <div style="position: absolute; left: 32px; bottom: 28px; padding: 8px 14px; border-radius: 999px; background: rgba(0,0,0,.8); font-size: 13px; color: #DCE4D5; pointer-events: none">Mova o mouse · clique para uma onda</div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tileSize":{"editor":"range","default":40,"min":24,"max":96,"step":4,"unit":"px","section":"Efeito"},"gap":{"editor":"range","default":4,"min":0,"max":12,"step":1,"unit":"px","section":"Efeito"},"glitter":{"editor":"boolean","default":true,"section":"Efeito"},"erro":{"editor":"boolean","default":false,"section":"Estados"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { showPw: false, loading: false };
+    this.cv = null;
+    this.clicks = [];
+    this.mouse = [0, 0]; this.target = null;
+    this.lg = null;
+    this.setLogo = (el) => { if (el !== this.lg) { this.stopLogo(); this.lg = el; if (el) this.startLogo(); } };
+    this.setCanvas = (el) => { if (el !== this.cv) { this.stop(); this.cv = el; if (el) this.start(); } };
+  }
+  componentWillUnmount() { this.stop(); this.stopLogo(); }
+  stopLogo() {
+    if (this.raf2) cancelAnimationFrame(this.raf2);
+    this.raf2 = 0;
+    if (this.lg && this.onLMove) {
+      this.lg.removeEventListener('pointermove', this.onLMove);
+      this.lg.removeEventListener('pointerleave', this.onLLeave);
+    }
+  }
+  startLogo() {
+    const cv = this.lg;
+    const ctx = cv.getContext('2d');
+    if (!ctx) return;
+    const text = 'aysere.player';
+    let dpr = 1, W = 0, H = 0, parts = [];
+    let mouse = { x: -9999, y: -9999 };
+    const build = () => {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = cv.clientWidth; H = cv.clientHeight;
+      if (W < 2 || H < 2) return;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      const off = document.createElement('canvas');
+      off.width = cv.width; off.height = cv.height;
+      const o = off.getContext('2d');
+      let fs = 41;
+      o.font = `700 ${fs * dpr}px "Space Grotesk", sans-serif`;
+      const tw = o.measureText(text).width / dpr;
+      if (tw > W - 24) { fs = fs * (W - 24) / tw; o.font = `700 ${fs * dpr}px "Space Grotesk", sans-serif`; }
+      o.fillStyle = '#fff'; o.textBaseline = 'middle';
+      o.fillText(text, 12 * dpr, (H / 2) * dpr);
+      const img = o.getImageData(0, 0, off.width, off.height).data;
+      const step = Math.max(2, Math.round(2 * dpr));
+      const old = parts; parts = [];
+      for (let y = 0; y < off.height; y += step) {
+        for (let x = 0; x < off.width; x += step) {
+          if (img[(y * off.width + x) * 4 + 3] > 128) {
+            const prev = old[parts.length];
+            parts.push({
+              hx: x / dpr, hy: y / dpr,
+              x: prev ? prev.x : Math.random() * W, y: prev ? prev.y : Math.random() * H,
+              vx: 0, vy: 0,
+              s: 0.8 + Math.random() * 0.9,
+              c: Math.random()
+            });
+          }
+        }
+      }
+    };
+    const go = () => { build(); };
+    if (document.fonts && document.fonts.load) document.fonts.load('700 41px "Space Grotesk"').then(go, go); else go();
+    this.onLMove = (e) => { const r = cv.getBoundingClientRect(); mouse = { x: e.clientX - r.left, y: e.clientY - r.top }; };
+    this.onLLeave = () => { mouse = { x: -9999, y: -9999 }; };
+    cv.addEventListener('pointermove', this.onLMove);
+    cv.addEventListener('pointerleave', this.onLLeave);
+    const R = 38;
+    const tick = () => {
+      if (cv.clientWidth !== W || cv.clientHeight !== H) build();
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      for (let i = 0; i < parts.length; i++) {
+        const p = parts[i];
+        const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
+        if (d2 < R * R) { const d = Math.sqrt(d2) || 1, f = (R - d) / R * 3.2; p.vx += dx / d * f; p.vy += dy / d * f; }
+        p.vx += (p.hx - p.x) * 0.06; p.vy += (p.hy - p.y) * 0.06;
+        p.vx *= 0.82; p.vy *= 0.82;
+        p.x += p.vx; p.y += p.vy;
+        ctx.fillStyle = `rgb(${Math.round(156 + p.c * 84)},${Math.round(176 + p.c * 66)},${Math.round(128 + p.c * 98)})`;
+        ctx.fillRect(p.x, p.y, p.s, p.s);
+      }
+      this.raf2 = requestAnimationFrame(tick);
+    };
+    this.raf2 = requestAnimationFrame(tick);
+  }
+  stop() {
+    if (this.raf) cancelAnimationFrame(this.raf);
+    this.raf = 0;
+    if (this.ro) this.ro.disconnect();
+    if (this.cv && this.onMove) {
+      this.cv.removeEventListener('pointermove', this.onMove);
+      this.cv.removeEventListener('pointerdown', this.onDown);
+    }
+  }
+  start() {
+    const cv = this.cv;
+    const gl = cv.getContext('webgl2', { antialias: false, premultipliedAlpha: false });
+    if (!gl) return;
+    const vs = '#version 300 es\nin vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+    const fs = `#version 300 es
+precision highp float;
+uniform vec2 uRes;uniform float uTime;uniform vec2 uMouse;uniform float uCell;uniform float uGap;uniform float uDpr;uniform float uGlit;uniform vec4 uClicks[6];
+out vec4 o;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+vec3 spec(float t){return 0.5+0.5*cos(6.28318*(t+vec3(0.0,0.33,0.67)));}
+void main(){
+  vec3 bg=vec3(0.0);
+  vec2 fc=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y);
+  vec2 id=floor(fc/uCell);vec2 lp=fc-id*uCell;vec2 c=(id+0.5)*uCell;float r=h(id);
+  float d0=length(c/uRes-vec2(1.0,1.0));
+  float intro=clamp((uTime-(d0*0.9+r*0.35))/0.7,0.,1.);
+  float ang=(1.-intro)*3.14159;
+  for(int i=0;i<6;i++){vec4 k=uClicks[i];if(k.z>0.){float dt=uTime-k.z;float dd=length(c-k.xy);float w=exp(-pow((dd-dt*650.*uDpr)/(70.*uDpr),2.))*exp(-dt*0.6);ang+=w*3.14159;}}
+  float cw=cos(ang);vec2 q=lp-uCell*0.5;float hs=uCell*0.5-uGap*0.5;
+  if(abs(q.x)>hs*abs(cw)||abs(q.y)>hs){o=vec4(bg,1.);return;}
+  vec2 tv=(c-uMouse)/uRes.y;
+  vec3 n=normalize(vec3(tv*1.8+(r-0.5)*0.3,1.));
+  vec3 L=normalize(vec3(sin(uTime*0.31)*0.6,cos(uTime*0.23)*0.45,1.));
+  float ndl=max(dot(n,L),0.);
+  vec2 uv=fc/uRes.y;vec2 mu=uMouse/uRes.y;
+  float w1=sin(length(uv-vec2(0.35,0.55))*13.-uTime*0.55+sin(uv.x*3.+uTime*0.3)*1.4);
+  float w2=sin(length(uv-mu)*9.+atan(uv.y-mu.y,uv.x-mu.x)*2.-uTime*0.4+ndl*2.5);
+  float streak=smoothstep(0.55,0.98,0.5+0.5*(w1*0.6+w2*0.55));
+  float r2=h(id+17.3);
+  float base=0.09+0.16*r+0.08*pow(ndl,8.);
+  if(r2>0.955)base=0.55+0.25*sin(uTime*0.8+r*6.283)*0.5+0.12;
+  float tileGloss=0.35+0.65*r2;
+  vec3 col=vec3(base)+vec3(streak)*0.62*tileGloss;
+  float dEdge=min(hs*abs(cw)-abs(q.x),hs-abs(q.y));
+  float bev=1.-smoothstep(0.,2.5*uDpr,dEdge);
+  col+=bev*(q.y<0.?0.14:-0.05);
+  col*=vec3(0.95,0.96,1.0);
+  vec2 gp=floor(fc/(2.*uDpr));
+  col+=uGlit*step(0.9965,h(gp+floor(uTime*7.)+r))*vec3(0.85,0.95,1.0);
+  if(cw<0.)col=vec3(0.07+0.05*r);
+  col*=0.8+0.2*abs(cw);
+  o=vec4(col,1.);
+}`;
+    const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); return x; };
+    const pr = gl.createProgram();
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+    gl.useProgram(pr);
+    const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const U = (n) => gl.getUniformLocation(pr, n);
+    const u = { res: U('uRes'), t: U('uTime'), m: U('uMouse'), cell: U('uCell'), gap: U('uGap'), dpr: U('uDpr'), gl: U('uGlit'), cl: U('uClicks') };
+    let dpr = 1;
+    const size = () => {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = Math.max(1, Math.round(cv.clientWidth * dpr));
+      cv.height = Math.max(1, Math.round(cv.clientHeight * dpr));
+      gl.viewport(0, 0, cv.width, cv.height);
+      if (!this.target) { this.target = [cv.width * 0.5, cv.height * 0.5]; this.mouse = this.target.slice(); }
+    };
+    size();
+    this.ro = new ResizeObserver(size); this.ro.observe(cv);
+    const pos = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * dpr, (e.clientY - r.top) * dpr]; };
+    const t0 = performance.now();
+    const now = () => (performance.now() - t0) / 1000;
+    this.onMove = (e) => { this.target = pos(e); };
+    this.onDown = (e) => { const p = pos(e); this.clicks.push([p[0], p[1], now()]); if (this.clicks.length > 6) this.clicks.shift(); };
+    cv.addEventListener('pointermove', this.onMove);
+    cv.addEventListener('pointerdown', this.onDown);
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const frame = () => {
+      const p = this.props;
+      const t = reduce ? 4 : now();
+      this.mouse[0] += (this.target[0] - this.mouse[0]) * 0.08;
+      this.mouse[1] += (this.target[1] - this.mouse[1]) * 0.08;
+      const arr = new Float32Array(24);
+      this.clicks.forEach((k, i) => { arr[i * 4] = k[0]; arr[i * 4 + 1] = k[1]; arr[i * 4 + 2] = k[2]; });
+      gl.uniform2f(u.res, cv.width, cv.height);
+      gl.uniform1f(u.t, t);
+      gl.uniform2f(u.m, this.mouse[0], this.mouse[1]);
+      gl.uniform1f(u.cell, (p.tileSize ?? 40) * dpr);
+      gl.uniform1f(u.gap, (p.gap ?? 4) * dpr);
+      gl.uniform1f(u.dpr, dpr);
+      gl.uniform1f(u.gl, (p.glitter ?? true) ? 1 : 0);
+      gl.uniform4fv(u.cl, arr);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      this.raf = requestAnimationFrame(frame);
+    };
+    this.raf = requestAnimationFrame(frame);
+  }
+  renderVals() {
+    const s = this.state;
+    return {
+      setCanvas: this.setCanvas,
+      setLogo: this.setLogo,
+      showPw: s.showPw,
+      hidePwIcon: !s.showPw,
+      pwType: s.showPw ? 'text' : 'password',
+      pwLabel: s.showPw ? 'Ocultar senha' : 'Mostrar senha',
+      togglePw: () => this.setState({ showPw: !s.showPw }),
+      btnLabel: s.loading ? 'ENTRANDO…' : 'ENTRAR',
+      erro: !!this.props.erro,
+      errBorder: this.props.erro ? '#E0857A' : '#618764',
+      sent: !!(s.sent || this.props.enviado),
+      notSent: !(s.sent || this.props.enviado),
+      send: (e) => { e.preventDefault(); this.setState({ sent: true }); },
+      submit: (e) => { e.preventDefault(); this.setState({ loading: true }); setTimeout(() => this.setState({ loading: false }), 1400); }
+    };
+  }
+}
+</script>
+</body>
+</html>

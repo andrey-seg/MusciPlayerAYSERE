@@ -1,0 +1,6 @@
+# Arquivos compactados duplicados (conteúdo já extraído nas pastas)
+*.zip
+
+# Sistema
+.DS_Store
+Thumbs.db

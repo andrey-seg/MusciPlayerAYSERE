@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Playlists (celular) — aysere.player</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"Roboto";font-weight:400;src:url(/_blob/d74c88ac8cb903319f85be9ebdff8c55) format("woff2");font-display:swap}
+@font-face{font-family:"Roboto";font-weight:500;src:url(/_blob/c8f5ce2109fba908a0c4c91d556d1782) format("woff2");font-display:swap}
+@font-face{font-family:"Roboto";font-weight:600 900;src:url(/_blob/4c13a9eb46c3924e2611255eba4a7da8) format("woff2");font-display:swap}
+@font-face{font-family:"Pixelout";src:url(/_blob/0e1b0e7c78c4954263db2e359b43fe1f) format("truetype");font-display:swap}
+body{margin:0;background:#000000}
+a{color:#9CB080;text-decoration:none}a:hover{color:#B9CBA0;text-decoration:underline}
+.wp-cromado{background-image:url(/_blob/f3f826f7eba946e3c78e1e5683c11409)}.wp-floresta{background-image:url(/_blob/4ca82d791cc6db29851f1370bc137848)}.wp-neve{background-image:url(/_blob/f3eda0f18564a2abfd30a1f9146b3141)}.wp-jardim{background-image:url(/_blob/c45e75c7708fc7c6fab4df81877cdbf7)}
+.gx-row:hover{background:rgba(156,176,128,.1) !important}
+.gx-btn:hover{filter:brightness(1.12);text-decoration:none}
+.gx-in:focus{outline:none;border-color:#9CB080 !important;box-shadow:0 0 0 3px rgba(156,176,128,.25)}
+.gx-in::placeholder{color:#8A9A86}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid #9CB080;outline-offset:2px}
+.term{position:relative;padding-top:64px !important}
+.term::before{content:"\25A0 \25A0 \25A0   TERMINAL" attr(data-term);position:absolute;left:0;right:0;top:0;height:42px;display:flex;align-items:center;padding:0 16px;box-sizing:border-box;border-bottom:1.5px solid #9CB080;font-family:Pixelout,Roboto,sans-serif;font-size:14px;letter-spacing:.08em;color:#9CB080;text-shadow:0 0 6px rgba(156,176,128,.55);white-space:nowrap;overflow:hidden;pointer-events:none}
+.gx-in:focus{outline:none;border-color:#9CB080 !important;box-shadow:0 0 10px rgba(156,176,128,.4) !important;background:#111A13 !important}
+.gx-in::placeholder{color:#6F8466 !important}
+.gx-btn:hover{background:#9CB080 !important;color:#000000 !important;text-shadow:none !important}
+.tabbar{display:none}
+.ah-nav,.ah-add,.ah-name{display:none !important}
+.tabbar{display:flex}
+.mp-side{display:none !important}
+.term{padding-left:16px !important;padding-right:16px !important}
+.ph-h1{font-size:30px !important}
+
+*{text-shadow:0 1px 2px rgba(0,0,0,.55) !important}
+input,select,textarea,button,label,.tabbar a,.ah-nav a,.sx-mi{font-family:Roboto,system-ui,sans-serif !important;letter-spacing:0 !important}
+input,select{font-size:16px !important}
+button,.gx-btn{font-size:15px !important}
+.term{background-image:none !important;background-color:rgba(10,16,12,.36) !important;-webkit-backdrop-filter:blur(var(--gblur,14px)) saturate(1.5) !important;backdrop-filter:blur(var(--gblur,14px)) saturate(1.5) !important;padding:48px 14px 16px !important;border-radius:6px !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 8px rgba(156,176,128,.25) !important}
+.term::before{height:32px !important;font-size:11px !important;padding:0 12px !important}
+.ph-h1{font-size:24px !important;line-height:1.2 !important}
+.ph-title{font-size:24px !important}
+.ph-wrap{padding:10px 10px 14px !important;gap:14px !important}
+.ph-dim{background:rgba(0,0,0,var(--gdim,.22)) !important}
+.ah-root,.sx-hdr,.mp-root,.tabbar{background-color:rgba(10,16,12,.4) !important;background-image:none !important;-webkit-backdrop-filter:blur(var(--gblur,14px)) saturate(1.5) !important;backdrop-filter:blur(var(--gblur,14px)) saturate(1.5) !important}
+.ah-root{padding:6px 6px 6px 12px !important;gap:8px !important;border-radius:6px !important}
+.ah-logo{font-size:18px !important}
+.ah-sq{display:none !important}
+.mp-root{flex-wrap:nowrap !important;padding:8px 8px 14px !important;gap:8px !important;position:relative;border-radius:6px !important}
+.mp-left{flex:1 1 0 !important}
+.mp-mid{flex:0 0 auto !important}
+.mp-opt,.mp-t{display:none !important}
+.mp-disc{width:40px !important}
+.mp-prog{position:absolute !important;left:10px;right:10px;bottom:3px;max-width:none !important;width:auto !important}
+.tabbar a{font-size:11px !important;min-height:48px !important}
+.gx-cdgrid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;column-gap:14px !important;row-gap:20px !important;padding-right:0 !important}
+.ph-hide{display:none !important}
+.ph-full{flex:1 1 100% !important;max-width:100% !important;min-width:0 !important;padding-right:0 !important;box-sizing:border-box !important}
+.ph-case{max-width:220px !important;margin:0 !important}
+.ph-disc{flex:0 1 230px !important;min-width:0 !important;max-width:230px !important}
+.ph-circle{width:76px !important;height:76px !important}
+.ph-artist{width:84px !important}
+.al-row{grid-template-columns:40px minmax(0,1fr) 48px !important;padding-left:4px !important;padding-right:4px !important}
+.ph-ib{width:36px !important;height:36px !important}
+
+.cd-sticker{display:none !important}
+.tabbar{display:flex !important}
+</style>
+</helmet>
+<div class="wp-cromado" style="position: relative; min-height: 100vh; background-color: #000000; background-size: cover; background-position: center; background-attachment: fixed; color: #F1F4EE; font-family: Roboto, system-ui, sans-serif">
+  <div class="ph-dim" aria-hidden="true" style="position: absolute; inset: 0; background: rgba(0,0,0,{{dim}}); pointer-events: none"></div>
+  <div class="ph-wrap" style="position: relative; max-width: 1200px; margin: 0 auto; padding: 28px clamp(16px, 4vw, 48px) 32px; display: flex; flex-direction: column; gap: 28px">
+    <dc-import name="AppHeader" suffix="-celular" active="playlists" hint-size="100%,66px"></dc-import>
+    <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+      <section aria-labelledby="pls-t" class="term" data-term=" | playlists" style="flex: 1 1 320px; min-width: 0; background-color: rgba(0,0,0,.55); background-image: repeating-linear-gradient(0deg, rgba(156,176,128,.05) 0 1px, transparent 1px 3px); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); border: 1.5px solid #9CB080; box-shadow: 0 0 14px rgba(156,176,128,.35), inset 0 0 24px rgba(156,176,128,.08); border-radius: 8px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px">
+          <h1 class="ph-h1" id="pls-t" style="margin: 0; font-family: Pixelout, sans-serif; font-weight: 400; font-size: 30px">Playlists</h1>
+          <button type="button" class="gx-btn" onClick="{{startCreate}}" aria-expanded="{{creatingStr}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 20px; border: 1.5px solid #9CB080; border-radius: 4px; background: rgba(156,176,128,.14); color: #9CB080; font-family: Pixelout, Roboto, sans-serif; font-size: 16px; letter-spacing: .04em; text-decoration: none; cursor: pointer; box-sizing: border-box; text-shadow: 0 0 6px rgba(156,176,128,.55); height: 40px; padding: 0 16px; font-size: 14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg> Nova</button>
+        </div>
+        <sc-if value="{{creating}}" hint-placeholder-val="{{ false }}">
+          <form onSubmit="{{create}}" style="display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 16px; background: rgba(0,0,0,.3); border: 1px solid rgba(156,176,128,.4)">
+            <label for="pl-n" style="font-family: Pixelout, Roboto, sans-serif; font-size: 15px; color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.45)">Nome da playlist</label>
+            <input id="pl-n" class="gx-in" value="{{newName}}" onChange="{{setNewName}}" placeholder="Ex.: Estrada de madrugada" style="height: 46px; padding: 0 14px; border-radius: 4px; border: 1.5px solid #618764; background: #0B100C; color: #DCE4D5; font-family: Pixelout, Roboto, sans-serif; font-size: 16px; box-sizing: border-box; width: 100%; caret-color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.45)">
+            <label for="pl-d" style="font-family: Pixelout, Roboto, sans-serif; font-size: 15px; color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.45)">Descrição</label>
+            <input id="pl-d" class="gx-in" value="{{newDesc}}" onChange="{{setNewDesc}}" placeholder="Opcional" style="height: 46px; padding: 0 14px; border-radius: 4px; border: 1.5px solid #618764; background: #0B100C; color: #DCE4D5; font-family: Pixelout, Roboto, sans-serif; font-size: 16px; box-sizing: border-box; width: 100%; caret-color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.45)">
+            <div style="display: flex; gap: 8px; margin-top: 4px">
+              <button type="submit" class="gx-btn" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 20px; border: 1.5px solid #9CB080; border-radius: 4px; background: rgba(156,176,128,.14); color: #9CB080; font-family: Pixelout, Roboto, sans-serif; font-size: 16px; letter-spacing: .04em; text-decoration: none; cursor: pointer; box-sizing: border-box; text-shadow: 0 0 6px rgba(156,176,128,.55); height: 40px; font-size: 14px">Criar playlist</button>
+              <button type="button" class="gx-btn" onClick="{{cancelCreate}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 18px; border: 1.5px solid #618764; border-radius: 4px; background: rgba(0,0,0,.4); color: #DCE4D5; font-family: Pixelout, Roboto, sans-serif; font-size: 16px; letter-spacing: .04em; text-decoration: none; cursor: pointer; box-sizing: border-box; height: 40px; font-size: 14px">Cancelar</button>
+            </div>
+          </form>
+        </sc-if>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <sc-for list="{{lists}}" as="l" hint-placeholder-count="3">
+            <button type="button" class="gx-row" onClick="{{l.pick}}" aria-current="{{l.cur}}" style="display: flex; align-items: center; gap: 14px; padding: 8px; border: 1px solid {{l.border}}; border-radius: 16px; background: {{l.bg}}; color: #F1F4EE; font: inherit; text-align: left; cursor: pointer">
+                <span aria-hidden="true" style="width: 56px; height: 56px; flex: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; border-radius: 10px; overflow: hidden; background: #273338">
+                  <sc-for list="{{l.mosaic}}" as="mc" hint-placeholder-count="4"><span style="background: {{mc.bg}}"></span></sc-for>
+                </span>
+              <span style="min-width: 0"><span style="display: block; font-size: 15px; font-weight: 600">{{l.name}}</span><span style="display: block; font-size: 13px; color: #BAC5B4">{{l.meta}}</span></span>
+            </button>
+          </sc-for>
+        </div>
+      </section>
+
+      <section aria-labelledby="pd-t" class="term" data-term="" style="flex: 2 1 520px; min-width: 0; background-color: rgba(0,0,0,.55); background-image: repeating-linear-gradient(0deg, rgba(156,176,128,.05) 0 1px, transparent 1px 3px); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); border: 1.5px solid #9CB080; box-shadow: 0 0 14px rgba(156,176,128,.35), inset 0 0 24px rgba(156,176,128,.08); border-radius: 8px; padding: clamp(20px, 3vw, 32px); display: flex; flex-direction: column; gap: 22px">
+        <div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 24px">
+                <span aria-hidden="true" style="width: 150px; height: 150px; flex: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; border-radius: 18px; overflow: hidden; background: #273338">
+                  <sc-for list="{{pl.mosaic}}" as="mc" hint-placeholder-count="4"><span style="background: {{mc.bg}}"></span></sc-for>
+                </span>
+          <div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+            <p style="margin: 0; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: #9CB080">Playlist</p>
+            <h2 id="pd-t" style="margin: 0; font-family: Pixelout, sans-serif; font-weight: 400; font-size: 40px; line-height: 1.05">{{pl.name}}</h2>
+            <p style="margin: 0; font-size: 15px; color: #DCE4D5">{{pl.desc}}</p>
+            <p style="margin: 0; font-size: 13px; color: #BAC5B4">{{pl.meta}}</p>
+          </div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px">
+          <a href="TocandoAgora-celular.dc.html" class="gx-btn" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 20px; border: 1.5px solid #9CB080; border-radius: 4px; background: rgba(156,176,128,.14); color: #9CB080; font-family: Pixelout, Roboto, sans-serif; font-size: 16px; letter-spacing: .04em; text-decoration: none; cursor: pointer; box-sizing: border-box; text-shadow: 0 0 6px rgba(156,176,128,.55)"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg> Tocar</a>
+          <a href="TocandoAgora-celular.dc.html" class="gx-btn" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 18px; border: 1.5px solid #618764; border-radius: 4px; background: rgba(0,0,0,.4); color: #DCE4D5; font-family: Pixelout, Roboto, sans-serif; font-size: 16px; letter-spacing: .04em; text-decoration: none; cursor: pointer; box-sizing: border-box"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"></path></svg> Aleatório</a>
+          <button type="button" class="gx-btn" onClick="{{askDelete}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 18px; border: 1.5px solid #618764; border-radius: 4px; background: rgba(0,0,0,.4); color: #DCE4D5; font-family: Pixelout, Roboto, sans-serif; font-size: 16px; letter-spacing: .04em; text-decoration: none; cursor: pointer; box-sizing: border-box; color: #F0B2A8; border-color: rgba(224,133,122,.45)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg> Excluir</button>
+        </div>
+        <sc-if value="{{confirmDel}}" hint-placeholder-val="{{ false }}">
+          <div role="alertdialog" aria-label="Confirmar exclusão" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 16px; border-radius: 16px; background: rgba(224,133,122,.12); border: 1px solid rgba(224,133,122,.5)">
+            <p style="flex: 1 1 260px; margin: 0; font-size: 14px; line-height: 1.5; color: #F1F4EE">Excluir “{{pl.name}}”? As músicas continuam na sua coleção.</p>
+            <button type="button" class="gx-btn" onClick="{{doDelete}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 20px; border: 1.5px solid #9CB080; border-radius: 4px; background: rgba(156,176,128,.14); color: #9CB080; font-family: Pixelout, Roboto, sans-serif; font-size: 16px; letter-spacing: .04em; text-decoration: none; cursor: pointer; box-sizing: border-box; text-shadow: 0 0 6px rgba(156,176,128,.55); background: #E0857A">Excluir playlist</button>
+            <button type="button" class="gx-btn" onClick="{{cancelDelete}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 18px; border: 1.5px solid #618764; border-radius: 4px; background: rgba(0,0,0,.4); color: #DCE4D5; font-family: Pixelout, Roboto, sans-serif; font-size: 16px; letter-spacing: .04em; text-decoration: none; cursor: pointer; box-sizing: border-box">Cancelar</button>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{plEmpty}}" hint-placeholder-val="{{ false }}">
+          <div style="padding: 28px; border-radius: 18px; background: rgba(0,0,0,.28); border: 1px dashed rgba(156,176,128,.45); text-align: center; display: flex; flex-direction: column; gap: 8px; align-items: center">
+            <p style="margin: 0; font-size: 17px; font-weight: 600">Esta playlist está vazia</p>
+            <p style="margin: 0; font-size: 14px; color: #DCE4D5">Adicione músicas da sua coleção logo abaixo ou pela <a href="Busca-celular.dc.html">busca</a>.</p>
+          </div>
+        </sc-if>
+        <ol aria-label="Músicas da playlist" style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px">
+          <sc-for list="{{rows}}" as="r" hint-placeholder-count="3">
+            <li class="gx-row" style="display: flex; align-items: center; gap: 12px; padding: 6px 8px; border-radius: 12px">
+              <span style="width: 24px; text-align: center; font-size: 13px; color: #BAC5B4; font-variant-numeric: tabular-nums">{{r.n}}</span>
+              <span aria-hidden="true" style="width: 44px; height: 44px; flex: none; border-radius: 8px; background: {{r.cover}}"></span>
+              <span style="flex: 1; min-width: 0"><span style="display: block; font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.title}}</span><span style="display: block; font-size: 13px; color: #BAC5B4">{{r.artist}}</span></span>
+              <span class="ph-hide" style="font-size: 13px; color: #BAC5B4; font-variant-numeric: tabular-nums; margin-right: 6px">{{r.duration}}</span>
+              <button type="button" onClick="{{r.up}}" disabled="{{r.first}}" aria-label="{{r.upLabel}}" class="ph-ib" style="width: 44px; height: 44px; border: 0; border-radius: 4px; background: transparent; color: #DCE4D5; cursor: pointer; display: flex; align-items: center; justify-content: center; flex: none; width: 40px; height: 40px; opacity: {{r.upOp}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 15l-6-6-6 6"></path></svg></button>
+              <button type="button" onClick="{{r.down}}" disabled="{{r.last}}" aria-label="{{r.downLabel}}" class="ph-ib" style="width: 44px; height: 44px; border: 0; border-radius: 4px; background: transparent; color: #DCE4D5; cursor: pointer; display: flex; align-items: center; justify-content: center; flex: none; width: 40px; height: 40px; opacity: {{r.downOp}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+              <button type="button" onClick="{{r.remove}}" aria-label="{{r.removeLabel}}" class="ph-ib" style="width: 44px; height: 44px; border: 0; border-radius: 4px; background: transparent; color: #DCE4D5; cursor: pointer; display: flex; align-items: center; justify-content: center; flex: none; width: 40px; height: 40px; color: #BAC5B4"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+            </li>
+          </sc-for>
+        </ol>
+
+        <sc-if value="{{hasAvail}}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1px solid rgba(220,228,213,.12)">
+            <h3 style="margin: 0; font-family: Pixelout, Roboto, sans-serif; font-weight: 400; font-size: 18px; letter-spacing: 0.04em; color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.5)">Adicionar da coleção</h3>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px">
+              <sc-for list="{{avail}}" as="a" hint-placeholder-count="3">
+                <button type="button" class="gx-row" onClick="{{a.add}}" aria-label="{{a.addLabel}}" style="display: flex; align-items: center; gap: 10px; padding: 6px 14px 6px 6px; border: 1px solid rgba(220,228,213,.16); border-radius: 4px; background: rgba(0,0,0,.25); color: #F1F4EE; font: inherit; font-size: 14px; cursor: pointer">
+                  <span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 4px; background: {{a.cover}}"></span>
+                  {{a.title}}
+                  <span style="color: #9CB080; display: flex"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span>
+                </button>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+      </section>
+    </div>
+    <div style="position: sticky; bottom: 12px; z-index: 40; display: flex; flex-direction: column; gap: 8px">
+      <dc-import name="MiniPlayer" suffix="-celular" hint-size="100%,84px"></dc-import>
+      <nav class="tabbar" aria-label="Navegação" style="gap: 4px; padding: 6px; border-radius: 8px; background-color: rgba(0,0,0,.75); background-image: repeating-linear-gradient(0deg, rgba(156,176,128,.05) 0 1px, transparent 1px 3px); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1.5px solid #9CB080; box-shadow: 0 0 14px rgba(156,176,128,.35)">
+        <a href="Selecao-celular.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 52px; justify-content: center; border-radius: 4px; text-decoration: none; font-family: Pixelout, Roboto, sans-serif; font-size: 12px; color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.5)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg>Início</a>
+        <a href="Busca-celular.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 52px; justify-content: center; border-radius: 4px; text-decoration: none; font-family: Pixelout, Roboto, sans-serif; font-size: 12px; color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.5)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14zM21 21l-4.3-4.3"></path></svg>Buscar</a>
+        <a href="AdicionarMusicas-celular.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 52px; justify-content: center; border-radius: 4px; text-decoration: none; font-family: Pixelout, Roboto, sans-serif; font-size: 12px; color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.5)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Adicionar</a>
+        <a href="Playlists-celular.dc.html" aria-current="page" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 52px; justify-content: center; border-radius: 4px; text-decoration: none; font-family: Pixelout, Roboto, sans-serif; font-size: 12px; background: #9CB080; color: #000000"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h12M4 12h12M4 18h8M18 15v6M15 18h6"></path></svg>Playlists</a>
+        <a href="Perfil-celular.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 52px; justify-content: center; border-radius: 4px; text-decoration: none; font-family: Pixelout, Roboto, sans-serif; font-size: 12px; color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.5)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"></path></svg>Perfil</a>
+      </nav>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1300}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    const cov = (a, b, c) => 'radial-gradient(circle at 70% 30%, ' + c + 'cc 0 22%, transparent 22.5%), linear-gradient(' + c + '80, ' + c + '80) 10% 88% / 50% 26% no-repeat, linear-gradient(135deg, ' + a + ', ' + b + ')';
+    this.T = [
+      { id: 0, title: 'Neon Tide', artist: 'Aurora Lane', duration: '3:42', color: '#618764', cover: cov('#ff6a3d', '#5b1fa8', '#ffd23f') },
+      { id: 1, title: 'Paper Skies', artist: 'The Quiet Hours', duration: '4:05', color: '#2B5748', cover: cov('#a7f3d0', '#0e7490', '#ffffff') },
+      { id: 2, title: 'Low Orbit', artist: 'Kiro', duration: '2:58', color: '#273338', cover: cov('#0b1026', '#3b82f6', '#f472b6') },
+      { id: 3, title: 'Saudade FM', artist: 'Lua Norte', duration: '3:31', color: '#9CB080', cover: cov('#fde68a', '#f97316', '#7c2d12') },
+      { id: 4, title: 'Glasshouse', artist: 'Mira Vale', duration: '4:17', color: '#618764', cover: cov('#f5d0fe', '#6d28d9', '#22d3ee') },
+      { id: 5, title: 'Static Bloom', artist: 'Nightjar', duration: '3:09', color: '#2B5748', cover: cov('#111827', '#ef4444', '#f9fafb') }
+    ];
+    this.uid = 10;
+    this.state = {
+      sel: 1, creating: false, newName: '', newDesc: '', confirmDel: false,
+      lists: [
+        { id: 1, name: 'Foco à noite', desc: 'Para escrever até tarde sem perder o ritmo.', tracks: [2, 1, 4] },
+        { id: 2, name: 'Domingo lento', desc: 'Café, janela aberta e nada para resolver.', tracks: [3, 0, 1, 4] },
+        { id: 3, name: 'Para correr', desc: 'Batida firme do aquecimento ao último quilômetro.', tracks: [5, 0, 2] }
+      ]
+    };
+  }
+  secs(d) { const p = d.split(':'); return (+p[0]) * 60 + (+p[1]); }
+  meta(ids) {
+    const tot = ids.reduce((a, i) => a + this.secs(this.T[i].duration), 0);
+    return ids.length + (ids.length === 1 ? ' música' : ' músicas') + ' · ' + Math.round(tot / 60) + ' min';
+  }
+  mosaic(ids) {
+    const out = [];
+    for (let k = 0; k < 4; k++) out.push({ bg: ids[k] != null ? this.T[ids[k]].cover : (k % 3 === 0 ? '#2B5748' : '#273338') });
+    return out;
+  }
+  renderVals() {
+    const s = this.state;
+    const idx = Math.max(0, Math.min(s.sel, s.lists.length - 1));
+    const cur = s.lists[idx] || { id: 0, name: 'Nenhuma playlist', desc: '', tracks: [] };
+    const setTracks = (tracks) => this.setState({ lists: s.lists.map((l) => l.id === cur.id ? { ...l, tracks } : l) });
+    const move = (i, d) => { const t = cur.tracks.slice(); const j = i + d; if (j < 0 || j >= t.length) return; const x = t[i]; t[i] = t[j]; t[j] = x; setTracks(t); };
+    return {
+      dim: 0.45,
+      creating: s.creating, creatingStr: s.creating ? 'true' : 'false',
+      startCreate: () => this.setState({ creating: true }),
+      cancelCreate: () => this.setState({ creating: false, newName: '', newDesc: '' }),
+      newName: s.newName, newDesc: s.newDesc,
+      setNewName: (e) => this.setState({ newName: e.target.value }),
+      setNewDesc: (e) => this.setState({ newDesc: e.target.value }),
+      create: (e) => {
+        e.preventDefault();
+        const name = s.newName.trim() || 'Nova playlist';
+        const lists = s.lists.concat([{ id: this.uid++, name, desc: s.newDesc.trim() || 'Sem descrição', tracks: [] }]);
+        this.setState({ lists, sel: lists.length - 1, creating: false, newName: '', newDesc: '', confirmDel: false });
+      },
+      lists: s.lists.map((l, i) => ({ ...l, meta: this.meta(l.tracks), mosaic: this.mosaic(l.tracks), cur: i === idx ? 'true' : 'false', bg: i === idx ? 'rgba(156,176,128,.14)' : 'rgba(0,0,0,.2)', border: i === idx ? 'rgba(156,176,128,.5)' : 'transparent', pick: () => this.setState({ sel: i, confirmDel: false }) })),
+      pl: { name: cur.name, desc: cur.desc, meta: this.meta(cur.tracks), mosaic: this.mosaic(cur.tracks) },
+      plEmpty: cur.tracks.length === 0,
+      rows: cur.tracks.map((ti, i) => {
+        const t = this.T[ti], first = i === 0, last = i === cur.tracks.length - 1;
+        return { ...t, n: i + 1, first, last, upOp: first ? '0.35' : '1', downOp: last ? '0.35' : '1',
+          upLabel: 'Subir ' + t.title, downLabel: 'Descer ' + t.title, removeLabel: 'Tirar ' + t.title + ' da playlist',
+          up: () => move(i, -1), down: () => move(i, 1), remove: () => setTracks(cur.tracks.filter((_, k) => k !== i)) };
+      }),
+      avail: this.T.filter((t) => cur.tracks.indexOf(t.id) === -1).map((t) => ({ ...t, addLabel: 'Adicionar ' + t.title, add: () => setTracks(cur.tracks.concat([t.id])) })),
+      hasAvail: this.T.some((t) => cur.tracks.indexOf(t.id) === -1),
+      confirmDel: s.confirmDel,
+      askDelete: () => this.setState({ confirmDel: true }),
+      cancelDelete: () => this.setState({ confirmDel: false }),
+      doDelete: () => this.setState({ lists: s.lists.filter((l) => l.id !== cur.id), sel: 0, confirmDel: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

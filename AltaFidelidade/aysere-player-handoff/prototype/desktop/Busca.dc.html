@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Busca — aysere.player</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"Roboto";font-weight:400;src:url(/_blob/d74c88ac8cb903319f85be9ebdff8c55) format("woff2");font-display:swap}
+@font-face{font-family:"Roboto";font-weight:500;src:url(/_blob/c8f5ce2109fba908a0c4c91d556d1782) format("woff2");font-display:swap}
+@font-face{font-family:"Roboto";font-weight:600 900;src:url(/_blob/4c13a9eb46c3924e2611255eba4a7da8) format("woff2");font-display:swap}
+@font-face{font-family:"Pixelout";src:url(/_blob/0e1b0e7c78c4954263db2e359b43fe1f) format("truetype");font-display:swap}
+body{margin:0;background:#000000}
+a{color:#9CB080;text-decoration:none}a:hover{color:#B9CBA0;text-decoration:underline}
+.wp-cromado{background-image:url(/_blob/f3f826f7eba946e3c78e1e5683c11409)}.wp-floresta{background-image:url(/_blob/4ca82d791cc6db29851f1370bc137848)}.wp-neve{background-image:url(/_blob/f3eda0f18564a2abfd30a1f9146b3141)}.wp-jardim{background-image:url(/_blob/c45e75c7708fc7c6fab4df81877cdbf7)}
+.gx-row:hover{background:rgba(156,176,128,.1) !important}
+.gx-btn:hover{filter:brightness(1.12);text-decoration:none}
+.gx-in:focus{outline:none;border-color:#9CB080 !important;box-shadow:0 0 0 3px rgba(156,176,128,.25)}
+.gx-in::placeholder{color:#8A9A86}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid #9CB080;outline-offset:2px}
+.term{position:relative;padding-top:64px !important}
+.term::before{content:"\25A0 \25A0 \25A0   TERMINAL" attr(data-term);position:absolute;left:0;right:0;top:0;height:42px;display:flex;align-items:center;padding:0 16px;box-sizing:border-box;border-bottom:1.5px solid #9CB080;font-family:Pixelout,Roboto,sans-serif;font-size:14px;letter-spacing:.08em;color:#9CB080;text-shadow:0 0 6px rgba(156,176,128,.55);white-space:nowrap;overflow:hidden;pointer-events:none}
+.gx-in:focus{outline:none;border-color:#9CB080 !important;box-shadow:0 0 10px rgba(156,176,128,.4) !important;background:#111A13 !important}
+.gx-in::placeholder{color:#6F8466 !important}
+.gx-btn:hover{background:#9CB080 !important;color:#000000 !important;text-shadow:none !important}
+
+
+</style>
+</helmet>
+<div class="wp-cromado" style="position: relative; min-height: 100vh; background-color: #000000; background-size: cover; background-position: center; background-attachment: fixed; color: #F1F4EE; font-family: Roboto, system-ui, sans-serif">
+  <div class="ph-dim" aria-hidden="true" style="position: absolute; inset: 0; background: rgba(0,0,0,{{dim}}); pointer-events: none"></div>
+  <div class="ph-wrap" style="position: relative; max-width: 1200px; margin: 0 auto; padding: 28px clamp(16px, 4vw, 48px) 32px; display: flex; flex-direction: column; gap: 28px">
+    <dc-import name="AppHeader" active="buscar" hint-size="100%,66px"></dc-import>
+    <div role="search" aria-label="Buscar" class="term" data-term=" | buscar" style="background-color: rgba(0,0,0,.55); background-image: repeating-linear-gradient(0deg, rgba(156,176,128,.05) 0 1px, transparent 1px 3px); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); border: 1.5px solid #9CB080; box-shadow: 0 0 14px rgba(156,176,128,.35), inset 0 0 24px rgba(156,176,128,.08); border-radius: 8px; display: flex; align-items: center; gap: 12px; padding: 8px 10px 8px 22px">
+      <span class="ph-hide" aria-hidden="true" style="font-family: Pixelout, sans-serif; font-size: 20px; color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.55); white-space: nowrap">$ buscar &gt;</span>
+      <label for="q" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Buscar na sua coleção</label>
+      <input id="q" type="search" value="{{q}}" onChange="{{setQ}}" placeholder="Músicas, artistas, álbuns ou playlists" autocomplete="off" style="flex: 1; min-width: 0; height: 52px; border: 0; background: transparent; color: #DCE4D5; font-family: Pixelout, Roboto, sans-serif; font-size: 20px; outline: none; caret-color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.45)">
+      <sc-if value="{{hasQ}}" hint-placeholder-val="{{ false }}">
+        <button type="button" onClick="{{clearQ}}" aria-label="Limpar busca" style="width: 44px; height: 44px; border: 0; border-radius: 4px; background: transparent; color: #DCE4D5; cursor: pointer; display: flex; align-items: center; justify-content: center; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+      </sc-if>
+    </div>
+
+    <div role="group" aria-label="Filtrar resultados" style="display: flex; flex-wrap: wrap; gap: 8px">
+      <sc-for list="{{chips}}" as="c" hint-placeholder-count="5">
+        <button type="button" onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" style="height: 40px; padding: 0 18px; border-radius: 4px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.color}}; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer">{{c.label}}</button>
+      </sc-for>
+    </div>
+
+    <sc-if value="{{showRecent}}" hint-placeholder-val="{{ true }}">
+      <section aria-labelledby="rec-t" class="term" data-term=" | buscas recentes" style="background-color: rgba(0,0,0,.55); background-image: repeating-linear-gradient(0deg, rgba(156,176,128,.05) 0 1px, transparent 1px 3px); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); border: 1.5px solid #9CB080; box-shadow: 0 0 14px rgba(156,176,128,.35), inset 0 0 24px rgba(156,176,128,.08); border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+        <h2 id="rec-t" style="margin: 0; font-family: Pixelout, Roboto, sans-serif; font-weight: 400; font-size: 18px; letter-spacing: 0.04em; color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.5)">Buscas recentes</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <sc-for list="{{recents}}" as="r" hint-placeholder-count="3">
+            <span style="display: inline-flex; align-items: center; border-radius: 4px; background: rgba(0,0,0,.3); border: 1px solid rgba(220,228,213,.14)">
+              <button type="button" onClick="{{r.use}}" style="height: 40px; padding: 0 6px 0 16px; border: 0; background: transparent; color: #DCE4D5; font: inherit; font-size: 14px; cursor: pointer">{{r.text}}</button>
+              <button type="button" onClick="{{r.remove}}" aria-label="{{r.removeLabel}}" style="width: 36px; height: 40px; border: 0; background: transparent; color: #BAC5B4; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+            </span>
+          </sc-for>
+          <sc-if value="{{noRecents}}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; color: #BAC5B4">Nenhuma busca recente.</span></sc-if>
+        </div>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{noResults}}" hint-placeholder-val="{{ false }}">
+      <section role="status" class="term" data-term="" style="background-color: rgba(0,0,0,.55); background-image: repeating-linear-gradient(0deg, rgba(156,176,128,.05) 0 1px, transparent 1px 3px); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); border: 1.5px solid #9CB080; box-shadow: 0 0 14px rgba(156,176,128,.35), inset 0 0 24px rgba(156,176,128,.08); border-radius: 8px; padding: 48px 24px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
+        <span style="color: #9CB080"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14zM21 21l-4.3-4.3"></path></svg></span>
+        <p style="margin: 0; font-size: 20px; font-weight: 600">Nada encontrado para “{{q}}”</p>
+        <p style="margin: 0; font-size: 15px; color: #DCE4D5">Confira a grafia, tente outro filtro ou <a href="AdicionarMusicas.dc.html">adicione essa música</a>.</p>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{showTop}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-wrap: wrap; gap: 24px">
+        <section aria-labelledby="top-t" class="term" data-term=" | melhor resultado" style="flex: 1 1 380px; min-width: 0; background-color: rgba(0,0,0,.55); background-image: repeating-linear-gradient(0deg, rgba(156,176,128,.05) 0 1px, transparent 1px 3px); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); border: 1.5px solid #9CB080; box-shadow: 0 0 14px rgba(156,176,128,.35), inset 0 0 24px rgba(156,176,128,.08); border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+          <h2 id="top-t" style="margin: 0; font-family: Pixelout, Roboto, sans-serif; font-weight: 400; font-size: 18px; letter-spacing: 0.04em; color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.5)">Melhor resultado</h2>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px">
+            <div style="width: 200px; padding-right: 80px; max-width: 100%">
+              <dc-import name="CDCase" title="{{top.title}}" artist="{{top.artist}}" cover="{{top.cover}}" color="{{top.color}}" playing="{{top.playing}}" sticker="{{no}}" on-select="{{top.play}}" hint-size="200px,176px"></dc-import>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
+              <p class="ph-title" style="margin: 0; font-family: Pixelout, sans-serif; font-size: 30px; line-height: 1.1">{{top.title}}</p>
+              <p style="margin: 0; font-size: 15px; color: #DCE4D5">Música · {{top.artist}}</p>
+              <button type="button" class="gx-btn" onClick="{{top.play}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 20px; border: 1.5px solid #9CB080; border-radius: 4px; background: rgba(156,176,128,.14); color: #9CB080; font-family: Pixelout, Roboto, sans-serif; font-size: 16px; letter-spacing: .04em; text-decoration: none; cursor: pointer; box-sizing: border-box; text-shadow: 0 0 6px rgba(156,176,128,.55); align-self: flex-start; margin-top: 8px">{{top.playText}}</button>
+            </div>
+          </div>
+        </section>
+        <sc-if value="{{showSongs}}" hint-placeholder-val="{{ true }}">
+          <section aria-labelledby="mus-t" class="term" data-term=" | músicas" style="flex: 1.4 1 420px; min-width: 0; background-color: rgba(0,0,0,.55); background-image: repeating-linear-gradient(0deg, rgba(156,176,128,.05) 0 1px, transparent 1px 3px); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); border: 1.5px solid #9CB080; box-shadow: 0 0 14px rgba(156,176,128,.35), inset 0 0 24px rgba(156,176,128,.08); border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+            <h2 id="mus-t" style="margin: 0; font-family: Pixelout, Roboto, sans-serif; font-weight: 400; font-size: 18px; letter-spacing: 0.04em; color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.5); margin-bottom: 4px">Músicas</h2>
+            <sc-for list="{{songs}}" as="m" hint-placeholder-count="4">
+              <div class="gx-row" style="display: flex; align-items: center; gap: 12px; padding: 6px 8px; border-radius: 12px; background: {{m.bg}}">
+                <button type="button" onClick="{{m.play}}" aria-label="{{m.playLabel}}" style="position: relative; width: 48px; height: 48px; flex: none; border: 0; border-radius: 8px; background: {{m.cover}}; cursor: pointer; padding: 0">
+                  <span style="position: absolute; inset: 0; border-radius: 8px; background: rgba(0,0,0,.35); color: #F1F4EE; display: flex; align-items: center; justify-content: center">
+                    <sc-if value="{{m.isPlaying}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"></path></svg></sc-if>
+                    <sc-if value="{{m.notPlaying}}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></sc-if>
+                  </span>
+                </button>
+                <div style="flex: 1; min-width: 0">
+                  <p style="margin: 0; font-size: 15px; font-weight: 600; color: {{m.titleColor}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{m.title}}</p>
+                  <p style="margin: 2px 0 0; font-size: 13px; color: #BAC5B4">{{m.artist}}</p>
+                </div>
+                <span style="font-size: 13px; color: #BAC5B4; font-variant-numeric: tabular-nums">{{m.duration}}</span>
+              </div>
+            </sc-for>
+          </section>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{showArtists}}" hint-placeholder-val="{{ true }}">
+      <section aria-labelledby="art-t" class="term" data-term=" | artistas" style="background-color: rgba(0,0,0,.55); background-image: repeating-linear-gradient(0deg, rgba(156,176,128,.05) 0 1px, transparent 1px 3px); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); border: 1.5px solid #9CB080; box-shadow: 0 0 14px rgba(156,176,128,.35), inset 0 0 24px rgba(156,176,128,.08); border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+        <h2 id="art-t" style="margin: 0; font-family: Pixelout, Roboto, sans-serif; font-weight: 400; font-size: 18px; letter-spacing: 0.04em; color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.5)">Artistas</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 24px">
+          <sc-for list="{{artists}}" as="a" hint-placeholder-count="5">
+            <a href="Album.dc.html" class="ph-artist" style="width: 120px; display: flex; flex-direction: column; align-items: center; gap: 10px; color: #F1F4EE; text-decoration: none; text-align: center">
+              <span class="ph-circle" aria-hidden="true" style="width: 110px; height: 110px; border-radius: 50%; background: {{a.cover}}; box-shadow: 0 10px 24px rgba(0,0,0,.35)"></span>
+              <span style="font-size: 14px; font-weight: 600">{{a.name}}</span>
+              <span style="font-size: 12px; color: #BAC5B4; margin-top: -6px">Artista</span>
+            </a>
+          </sc-for>
+        </div>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{showAlbums}}" hint-placeholder-val="{{ true }}">
+      <section aria-labelledby="alb-t" class="term" data-term=" | álbuns" style="background-color: rgba(0,0,0,.55); background-image: repeating-linear-gradient(0deg, rgba(156,176,128,.05) 0 1px, transparent 1px 3px); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); border: 1.5px solid #9CB080; box-shadow: 0 0 14px rgba(156,176,128,.35), inset 0 0 24px rgba(156,176,128,.08); border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+        <h2 id="alb-t" style="margin: 0; font-family: Pixelout, Roboto, sans-serif; font-weight: 400; font-size: 18px; letter-spacing: 0.04em; color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.5)">Álbuns</h2>
+        <div class="gx-cdgrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); column-gap: 80px; row-gap: 24px; padding-right: 70px">
+          <sc-for list="{{albums}}" as="al" hint-placeholder-count="3">
+            <div style="display: flex; flex-direction: column; gap: 14px; min-width: 0">
+              <dc-import name="CDCase" title="{{al.title}}" artist="{{al.artist}}" cover="{{al.cover}}" color="{{al.color}}" sticker="{{no}}" hint-size="100%,150px"></dc-import>
+              <a href="Album.dc.html" style="color: #F1F4EE; font-size: 15px; font-weight: 600">{{al.title}}</a>
+              <span style="font-size: 13px; color: #BAC5B4; margin-top: -10px">{{al.artist}} · {{al.year}}</span>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{showPlaylists}}" hint-placeholder-val="{{ true }}">
+      <section aria-labelledby="pl-t" class="term" data-term=" | playlists" style="background-color: rgba(0,0,0,.55); background-image: repeating-linear-gradient(0deg, rgba(156,176,128,.05) 0 1px, transparent 1px 3px); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); border: 1.5px solid #9CB080; box-shadow: 0 0 14px rgba(156,176,128,.35), inset 0 0 24px rgba(156,176,128,.08); border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+        <h2 id="pl-t" style="margin: 0; font-family: Pixelout, Roboto, sans-serif; font-weight: 400; font-size: 18px; letter-spacing: 0.04em; color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.5)">Playlists</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 16px">
+          <sc-for list="{{playlists}}" as="p" hint-placeholder-count="3">
+            <a href="Playlists.dc.html" class="gx-row" style="display: flex; align-items: center; gap: 14px; padding: 10px 18px 10px 10px; border-radius: 16px; background: rgba(0,0,0,.25); color: #F1F4EE; text-decoration: none">
+              <span aria-hidden="true" style="width: 56px; height: 56px; border-radius: 10px; background: {{p.cover}}"></span>
+              <span><span style="display: block; font-size: 15px; font-weight: 600">{{p.name}}</span><span style="display: block; font-size: 13px; color: #BAC5B4">{{p.count}}</span></span>
+            </a>
+          </sc-for>
+        </div>
+      </section>
+    </sc-if>
+    <div style="position: sticky; bottom: 12px; z-index: 40; display: flex; flex-direction: column; gap: 8px">
+      <dc-import name="MiniPlayer" hint-size="100%,84px"></dc-import>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    const cov = (a, b, c) => 'radial-gradient(circle at 70% 30%, ' + c + 'cc 0 22%, transparent 22.5%), linear-gradient(' + c + '80, ' + c + '80) 10% 88% / 50% 26% no-repeat, linear-gradient(135deg, ' + a + ', ' + b + ')';
+    this.T = [
+      { id: 0, title: 'Neon Tide', artist: 'Aurora Lane', duration: '3:42', color: '#618764', cover: cov('#ff6a3d', '#5b1fa8', '#ffd23f') },
+      { id: 1, title: 'Paper Skies', artist: 'The Quiet Hours', duration: '4:05', color: '#2B5748', cover: cov('#a7f3d0', '#0e7490', '#ffffff') },
+      { id: 2, title: 'Low Orbit', artist: 'Kiro', duration: '2:58', color: '#273338', cover: cov('#0b1026', '#3b82f6', '#f472b6') },
+      { id: 3, title: 'Saudade FM', artist: 'Lua Norte', duration: '3:31', color: '#9CB080', cover: cov('#fde68a', '#f97316', '#7c2d12') },
+      { id: 4, title: 'Glasshouse', artist: 'Mira Vale', duration: '4:17', color: '#618764', cover: cov('#f5d0fe', '#6d28d9', '#22d3ee') },
+      { id: 5, title: 'Static Bloom', artist: 'Nightjar', duration: '3:09', color: '#2B5748', cover: cov('#111827', '#ef4444', '#f9fafb') }
+    ];
+    this.AL = [
+      { title: 'Órbita Baixa', artist: 'Kiro', year: '2026', color: '#273338', cover: cov('#0b1026', '#3b82f6', '#f472b6') },
+      { title: 'Costa', artist: 'Lua Norte', year: '2025', color: '#9CB080', cover: cov('#fde68a', '#f97316', '#7c2d12') },
+      { title: 'Casa de Vidro', artist: 'Mira Vale', year: '2026', color: '#618764', cover: cov('#f5d0fe', '#6d28d9', '#22d3ee') }
+    ];
+    this.PL = [
+      { name: 'Foco à noite', n: 3, cover: cov('#0b1026', '#2B5748', '#9CB080') },
+      { name: 'Domingo lento', n: 2, cover: cov('#fde68a', '#618764', '#ffffff') },
+      { name: 'Para correr', n: 4, cover: cov('#111827', '#ef4444', '#9CB080') }
+    ];
+    this.state = { q: 'or', filter: 'tudo', playing: 2, recents: ['kiro', 'lua norte', 'glasshouse'] };
+  }
+  norm(x) { return (x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+  renderVals() {
+    const s = this.state;
+    const q = this.norm(s.q.trim());
+    const has = (...xs) => !q || xs.some((x) => this.norm(x).indexOf(q) !== -1);
+    const songs = this.T.filter((t) => has(t.title, t.artist));
+    const names = Array.from(new Set(this.T.map((t) => t.artist)));
+    const artists = names.filter((a) => has(a)).map((a) => ({ name: a, cover: this.T.find((t) => t.artist === a).cover }));
+    const albums = this.AL.filter((a) => has(a.title, a.artist));
+    const playlists = this.PL.filter((p) => has(p.name)).map((p) => ({ ...p, count: p.n + ' músicas' }));
+    const f = s.filter;
+    const want = (k) => f === 'tudo' || f === k;
+    const anyQ = !!q;
+    const total = (want('musicas') ? songs.length : 0) + (want('artistas') ? artists.length : 0) + (want('albuns') ? albums.length : 0) + (want('playlists') ? playlists.length : 0);
+    const play = (id) => this.setState({ playing: s.playing === id ? -1 : id, recents: anyQ && s.recents.indexOf(s.q.trim()) === -1 ? [s.q.trim()].concat(s.recents).slice(0, 6) : s.recents });
+    const topT = songs[0];
+    return {
+      dim: 0.45, no: false,
+      q: s.q, hasQ: s.q.length > 0,
+      setQ: (e) => this.setState({ q: e.target.value }),
+      clearQ: () => this.setState({ q: '' }),
+      chips: [['tudo', 'Tudo'], ['musicas', 'Músicas'], ['artistas', 'Artistas'], ['albuns', 'Álbuns'], ['playlists', 'Playlists']].map(([id, label]) => ({
+        label, pressed: f === id ? 'true' : 'false',
+        bg: f === id ? '#DCE4D5' : 'rgba(39,51,56,.5)', color: f === id ? '#000000' : '#DCE4D5', border: f === id ? '#DCE4D5' : 'rgba(220,228,213,.18)',
+        pick: () => this.setState({ filter: id })
+      })),
+      showRecent: !anyQ,
+      recents: s.recents.map((text) => ({ text, use: () => this.setState({ q: text }), remove: () => this.setState({ recents: s.recents.filter((r) => r !== text) }), removeLabel: 'Remover ' + text + ' das buscas recentes' })),
+      noRecents: s.recents.length === 0,
+      noResults: anyQ && total === 0,
+      showTop: want('musicas') && songs.length > 0,
+      showSongs: songs.length > 0,
+      top: topT ? { ...topT, playing: s.playing === topT.id, playText: s.playing === topT.id ? 'Pausar' : 'Tocar', play: () => play(topT.id) } : { title: '', artist: '', cover: 'none', color: '#618764' },
+      songs: songs.map((t) => ({ ...t, isPlaying: s.playing === t.id, notPlaying: s.playing !== t.id, playLabel: (s.playing === t.id ? 'Pausar ' : 'Tocar ') + t.title, titleColor: s.playing === t.id ? '#9CB080' : '#F1F4EE', bg: s.playing === t.id ? 'rgba(156,176,128,.12)' : 'transparent', play: () => play(t.id) })),
+      showArtists: want('artistas') && artists.length > 0, artists,
+      showAlbums: want('albuns') && albums.length > 0, albums,
+      showPlaylists: want('playlists') && playlists.length > 0, playlists
+    };
+  }
+}
+</script>
+</body>
+</html>

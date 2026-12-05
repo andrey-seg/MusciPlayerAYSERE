@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Perfil (tablet) — aysere.player</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"Roboto";font-weight:400;src:url(/_blob/d74c88ac8cb903319f85be9ebdff8c55) format("woff2");font-display:swap}
+@font-face{font-family:"Roboto";font-weight:500;src:url(/_blob/c8f5ce2109fba908a0c4c91d556d1782) format("woff2");font-display:swap}
+@font-face{font-family:"Roboto";font-weight:600 900;src:url(/_blob/4c13a9eb46c3924e2611255eba4a7da8) format("woff2");font-display:swap}
+@font-face{font-family:"Pixelout";src:url(/_blob/0e1b0e7c78c4954263db2e359b43fe1f) format("truetype");font-display:swap}
+body{margin:0;background:#000000}
+a{color:#9CB080;text-decoration:none}a:hover{color:#B9CBA0;text-decoration:underline}
+.wp-cromado{background-image:url(/_blob/f3f826f7eba946e3c78e1e5683c11409)}.wp-floresta{background-image:url(/_blob/4ca82d791cc6db29851f1370bc137848)}.wp-neve{background-image:url(/_blob/f3eda0f18564a2abfd30a1f9146b3141)}.wp-jardim{background-image:url(/_blob/c45e75c7708fc7c6fab4df81877cdbf7)}
+.gx-row:hover{background:rgba(156,176,128,.1) !important}
+.gx-btn:hover{filter:brightness(1.12);text-decoration:none}
+.gx-in:focus{outline:none;border-color:#9CB080 !important;box-shadow:0 0 0 3px rgba(156,176,128,.25)}
+.gx-in::placeholder{color:#8A9A86}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid #9CB080;outline-offset:2px}
+.term{position:relative;padding-top:64px !important}
+.term::before{content:"\25A0 \25A0 \25A0   TERMINAL" attr(data-term);position:absolute;left:0;right:0;top:0;height:42px;display:flex;align-items:center;padding:0 16px;box-sizing:border-box;border-bottom:1.5px solid #9CB080;font-family:Pixelout,Roboto,sans-serif;font-size:14px;letter-spacing:.08em;color:#9CB080;text-shadow:0 0 6px rgba(156,176,128,.55);white-space:nowrap;overflow:hidden;pointer-events:none}
+.gx-in:focus{outline:none;border-color:#9CB080 !important;box-shadow:0 0 10px rgba(156,176,128,.4) !important;background:#111A13 !important}
+.gx-in::placeholder{color:#6F8466 !important}
+.gx-btn:hover{background:#9CB080 !important;color:#000000 !important;text-shadow:none !important}
+
+
+.wpt-cromado{background-image:url(/_blob/e216145ba58f5a7ebae3e105cbcf8970)}.wpt-floresta{background-image:url(/_blob/3d528e77f94d7a2face728be4950fbb9)}.wpt-neve{background-image:url(/_blob/c647cfd18ffd15e22a21c11af4ff33e1)}.wpt-jardim{background-image:url(/_blob/4b988a667e57714d09d0acd4137ebdd0)}
+</style>
+</helmet>
+<div class="{{wallClass}}" style="position: relative; min-height: 100vh; background-color: #000000; background-size: cover; background-position: center; background-attachment: fixed; color: #F1F4EE; font-family: Roboto, system-ui, sans-serif">
+  <div class="ph-dim" aria-hidden="true" style="position: absolute; inset: 0; background: rgba(0,0,0,{{dim}}); pointer-events: none"></div>
+  <div class="ph-wrap" style="position: relative; max-width: 1200px; margin: 0 auto; padding: 28px clamp(16px, 4vw, 48px) 32px; display: flex; flex-direction: column; gap: 28px">
+    <dc-import name="AppHeader" suffix="-tablet" active="nenhum" hint-size="100%,66px"></dc-import>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <h1 class="ph-h1" style="margin: 0; font-family: Pixelout, sans-serif; font-weight: 400; font-size: 40px; line-height: 1.1">Perfil e configurações</h1>
+      <p style="margin: 0; font-size: 16px; color: #DCE4D5">Sua conta, aparência do player e preferências de reprodução.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 24px; align-items: start">
+      <div style="display: flex; flex-direction: column; gap: 24px; min-width: 0">
+      <section aria-labelledby="pf-t" class="term" data-term=" | perfil" style="background-color: rgba(0,0,0,.55); background-image: repeating-linear-gradient(0deg, rgba(156,176,128,.05) 0 1px, transparent 1px 3px); backdrop-filter: blur({{blurPx}}) saturate(1.3); -webkit-backdrop-filter: blur({{blurPx}}) saturate(1.3); border: 1.5px solid #9CB080; box-shadow: 0 0 14px rgba(156,176,128,.35), inset 0 0 24px rgba(156,176,128,.08); border-radius: 8px; padding: clamp(20px, 3vw, 32px); display: flex; flex-direction: column; gap: 18px">
+        <h2 id="pf-t" style="margin: 0; font-family: Pixelout, Roboto, sans-serif; font-weight: 400; font-size: 18px; letter-spacing: 0.04em; color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.5)">Perfil</h2>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px">
+          <div style="position: relative; width: 112px; height: 112px; flex: none">
+            <sc-if value="{{hasAvatar}}" hint-placeholder-val="{{ false }}"><img src="{{avatarUrl}}" alt="Sua foto de perfil" style="width: 112px; height: 112px; border-radius: 50%; object-fit: cover"></sc-if>
+            <sc-if value="{{noAvatar}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="width: 112px; height: 112px; border-radius: 50%; background: #9CB080; color: #000000; display: flex; align-items: center; justify-content: center; font-family: Pixelout, sans-serif; font-size: 40px">AY</span></sc-if>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <label class="gx-btn" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 18px; border: 1.5px solid #618764; border-radius: 4px; background: rgba(0,0,0,.4); color: #DCE4D5; font-family: Pixelout, Roboto, sans-serif; font-size: 16px; letter-spacing: .04em; text-decoration: none; cursor: pointer; box-sizing: border-box; position: relative">Trocar foto<input type="file" accept="image/*" onChange="{{pickAvatar}}" style="position: absolute; inset: 0; opacity: 0; cursor: pointer"></label>
+            <sc-if value="{{hasAvatar}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{removeAvatar}}" style="border: 0; background: transparent; color: #BAC5B4; font: inherit; font-size: 14px; text-decoration: underline; cursor: pointer; align-self: flex-start; min-height: 32px">Remover foto</button></sc-if>
+            <span style="font-size: 12px; color: #BAC5B4">JPG ou PNG, até 5 MB.</span>
+          </div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 14px">
+          <div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px"><label for="pf-nome" style="font-family: Pixelout, Roboto, sans-serif; font-size: 15px; color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.45)">Nome</label><input id="pf-nome" class="gx-in" type="text" autocomplete="name" value="Aysere" placeholder="" style="height: 46px; padding: 0 14px; border-radius: 4px; border: 1.5px solid #618764; background: #0B100C; color: #DCE4D5; font-family: Pixelout, Roboto, sans-serif; font-size: 16px; box-sizing: border-box; width: 100%; caret-color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.45)"></div>
+          <div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px"><label for="pf-email" style="font-family: Pixelout, Roboto, sans-serif; font-size: 15px; color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.45)">Email</label><input id="pf-email" class="gx-in" type="email" autocomplete="email" value="voce@email.com" placeholder="" style="height: 46px; padding: 0 14px; border-radius: 4px; border: 1.5px solid #618764; background: #0B100C; color: #DCE4D5; font-family: Pixelout, Roboto, sans-serif; font-size: 16px; box-sizing: border-box; width: 100%; caret-color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.45)"></div>
+        </div>
+        <div><button type="button" class="gx-btn" onClick="{{saveProfile}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 20px; border: 1.5px solid #9CB080; border-radius: 4px; background: rgba(156,176,128,.14); color: #9CB080; font-family: Pixelout, Roboto, sans-serif; font-size: 16px; letter-spacing: .04em; text-decoration: none; cursor: pointer; box-sizing: border-box; text-shadow: 0 0 6px rgba(156,176,128,.55)">{{saveText}}</button></div>
+      </section>
+      <section aria-labelledby="sg-t" class="term" data-term=" | segurança" style="background-color: rgba(0,0,0,.55); background-image: repeating-linear-gradient(0deg, rgba(156,176,128,.05) 0 1px, transparent 1px 3px); backdrop-filter: blur({{blurPx}}) saturate(1.3); -webkit-backdrop-filter: blur({{blurPx}}) saturate(1.3); border: 1.5px solid #9CB080; box-shadow: 0 0 14px rgba(156,176,128,.35), inset 0 0 24px rgba(156,176,128,.08); border-radius: 8px; padding: clamp(20px, 3vw, 32px); display: flex; flex-direction: column; gap: 18px">
+        <h2 id="sg-t" style="margin: 0; font-family: Pixelout, Roboto, sans-serif; font-weight: 400; font-size: 18px; letter-spacing: 0.04em; color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.5)">Segurança</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 14px">
+          <div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px"><label for="sg-a" style="font-family: Pixelout, Roboto, sans-serif; font-size: 15px; color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.45)">Senha atual</label><input id="sg-a" class="gx-in" type="password" autocomplete="current-password" value="" placeholder="••••••••" style="height: 46px; padding: 0 14px; border-radius: 4px; border: 1.5px solid #618764; background: #0B100C; color: #DCE4D5; font-family: Pixelout, Roboto, sans-serif; font-size: 16px; box-sizing: border-box; width: 100%; caret-color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.45)"></div>
+          <div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px"><label for="sg-n" style="font-family: Pixelout, Roboto, sans-serif; font-size: 15px; color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.45)">Nova senha</label><input id="sg-n" class="gx-in" type="password" autocomplete="new-password" value="" placeholder="mín. 8 caracteres" style="height: 46px; padding: 0 14px; border-radius: 4px; border: 1.5px solid #618764; background: #0B100C; color: #DCE4D5; font-family: Pixelout, Roboto, sans-serif; font-size: 16px; box-sizing: border-box; width: 100%; caret-color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.45)"></div>
+          <div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px"><label for="sg-c" style="font-family: Pixelout, Roboto, sans-serif; font-size: 15px; color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.45)">Confirmar nova senha</label><input id="sg-c" class="gx-in" type="password" autocomplete="new-password" value="" placeholder="repita a senha" style="height: 46px; padding: 0 14px; border-radius: 4px; border: 1.5px solid #618764; background: #0B100C; color: #DCE4D5; font-family: Pixelout, Roboto, sans-serif; font-size: 16px; box-sizing: border-box; width: 100%; caret-color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.45)"></div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px"><button type="button" class="gx-btn" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 18px; border: 1.5px solid #618764; border-radius: 4px; background: rgba(0,0,0,.4); color: #DCE4D5; font-family: Pixelout, Roboto, sans-serif; font-size: 16px; letter-spacing: .04em; text-decoration: none; cursor: pointer; box-sizing: border-box">Alterar senha</button><a href="RecuperarSenha-tablet.dc.html" style="font-size: 14px">Esqueci minha senha atual</a></div>
+      </section>
+      <section aria-labelledby="dz-t" class="term" data-term=" | conta" style="background-color: rgba(0,0,0,.55); background-image: repeating-linear-gradient(0deg, rgba(156,176,128,.05) 0 1px, transparent 1px 3px); backdrop-filter: blur({{blurPx}}) saturate(1.3); -webkit-backdrop-filter: blur({{blurPx}}) saturate(1.3); border: 1.5px solid #9CB080; box-shadow: 0 0 14px rgba(156,176,128,.35), inset 0 0 24px rgba(156,176,128,.08); border-radius: 8px; padding: clamp(20px, 3vw, 32px); display: flex; flex-direction: column; gap: 18px; border-color: rgba(224,133,122,.3)">
+        <h2 id="dz-t" style="margin: 0; font-family: Pixelout, Roboto, sans-serif; font-weight: 400; font-size: 18px; letter-spacing: 0.04em; color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.5)">Conta</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px">
+          <a href="Main-tablet.dc.html" class="gx-btn" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 18px; border: 1.5px solid #618764; border-radius: 4px; background: rgba(0,0,0,.4); color: #DCE4D5; font-family: Pixelout, Roboto, sans-serif; font-size: 16px; letter-spacing: .04em; text-decoration: none; cursor: pointer; box-sizing: border-box">Sair desta conta</a>
+          <button type="button" class="gx-btn" onClick="{{askDelete}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 18px; border: 1.5px solid #618764; border-radius: 4px; background: rgba(0,0,0,.4); color: #DCE4D5; font-family: Pixelout, Roboto, sans-serif; font-size: 16px; letter-spacing: .04em; text-decoration: none; cursor: pointer; box-sizing: border-box; color: #F0B2A8; border-color: rgba(224,133,122,.45)">Excluir conta</button>
+        </div>
+        <sc-if value="{{confirmDel}}" hint-placeholder-val="{{ false }}">
+          <div role="alertdialog" aria-label="Confirmar exclusão da conta" style="display: flex; flex-direction: column; gap: 12px; padding: 18px; border-radius: 16px; background: rgba(224,133,122,.12); border: 1px solid rgba(224,133,122,.5)">
+            <p style="margin: 0; font-size: 14px; line-height: 1.55">Isso apaga sua conta, suas 142 músicas e todas as playlists. Não dá para desfazer.</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px"><a href="Main-tablet.dc.html" class="gx-btn" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 20px; border: 1.5px solid #9CB080; border-radius: 4px; background: rgba(156,176,128,.14); color: #9CB080; font-family: Pixelout, Roboto, sans-serif; font-size: 16px; letter-spacing: .04em; text-decoration: none; cursor: pointer; box-sizing: border-box; text-shadow: 0 0 6px rgba(156,176,128,.55); background: #E0857A">Excluir para sempre</a><button type="button" class="gx-btn" onClick="{{cancelDelete}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 18px; border: 1.5px solid #618764; border-radius: 4px; background: rgba(0,0,0,.4); color: #DCE4D5; font-family: Pixelout, Roboto, sans-serif; font-size: 16px; letter-spacing: .04em; text-decoration: none; cursor: pointer; box-sizing: border-box">Cancelar</button></div>
+          </div>
+        </sc-if>
+      </section>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 24px; min-width: 0">
+      <section aria-labelledby="ap-t" class="term" data-term=" | aparência" style="background-color: rgba(0,0,0,.55); background-image: repeating-linear-gradient(0deg, rgba(156,176,128,.05) 0 1px, transparent 1px 3px); backdrop-filter: blur({{blurPx}}) saturate(1.3); -webkit-backdrop-filter: blur({{blurPx}}) saturate(1.3); border: 1.5px solid #9CB080; box-shadow: 0 0 14px rgba(156,176,128,.35), inset 0 0 24px rgba(156,176,128,.08); border-radius: 8px; padding: clamp(20px, 3vw, 32px); display: flex; flex-direction: column; gap: 18px">
+        <h2 id="ap-t" style="margin: 0; font-family: Pixelout, Roboto, sans-serif; font-weight: 400; font-size: 18px; letter-spacing: 0.04em; color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.5)">Aparência</h2>
+        <div role="radiogroup" aria-label="Wallpaper" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px">
+          <sc-for list="{{walls}}" as="w" hint-placeholder-count="5">
+            <button type="button" role="radio" aria-checked="{{w.checked}}" onClick="{{w.pick}}" style="display: flex; flex-direction: column; gap: 8px; padding: 0; border: 0; background: transparent; color: #DCE4D5; font: inherit; font-size: 13px; cursor: pointer; text-align: left">
+              <span class="{{w.thumb}}" style="width: 100%; aspect-ratio: 16 / 10; border-radius: 12px; background-color: #000000; background-size: cover; background-position: center; box-shadow: {{w.ring}}"></span>
+              {{w.name}}
+            </button>
+          </sc-for>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 24px">
+          <div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px"><label for="ap-b" style="font-family: Pixelout, Roboto, sans-serif; font-size: 15px; color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.45); display: flex; justify-content: space-between">Desfoque do vidro <span>{{blurPx}}</span></label><input id="ap-b" type="range" min="0" max="40" value="{{blur}}" onChange="{{setBlur}}" style="accent-color: #9CB080"></div>
+          <div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px"><label for="ap-d" style="font-family: Pixelout, Roboto, sans-serif; font-size: 15px; color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.45); display: flex; justify-content: space-between">Escurecer fundo <span>{{dimPct}}</span></label><input id="ap-d" type="range" min="0" max="80" step="5" value="{{dimVal}}" onChange="{{setDim}}" style="accent-color: #9CB080"></div>
+        </div>
+      </section>
+      <section aria-labelledby="rp-t" class="term" data-term=" | reprodução" style="background-color: rgba(0,0,0,.55); background-image: repeating-linear-gradient(0deg, rgba(156,176,128,.05) 0 1px, transparent 1px 3px); backdrop-filter: blur({{blurPx}}) saturate(1.3); -webkit-backdrop-filter: blur({{blurPx}}) saturate(1.3); border: 1.5px solid #9CB080; box-shadow: 0 0 14px rgba(156,176,128,.35), inset 0 0 24px rgba(156,176,128,.08); border-radius: 8px; padding: clamp(20px, 3vw, 32px); display: flex; flex-direction: column; gap: 18px">
+        <h2 id="rp-t" style="margin: 0; font-family: Pixelout, Roboto, sans-serif; font-weight: 400; font-size: 18px; letter-spacing: 0.04em; color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.5)">Reprodução</h2>
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 6px 0">
+            <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 500">Tocar a próxima automaticamente</span><span style="font-size: 13px; color: #BAC5B4">Quando uma faixa acabar, segue para a próxima da fila.</span></span>
+            <button type="button" role="switch" aria-checked="{{autoStr}}" aria-label="Tocar a próxima automaticamente" onClick="{{autoToggle}}" style="position: relative; flex: none; width: 52px; height: 30px; border: 0; border-radius: 4px; background: {{autoBg}}; cursor: pointer; padding: 0">
+              <span style="position: absolute; top: 3px; left: {{autoLeft}}; width: 24px; height: 24px; border-radius: 50%; background: #F1F4EE; transition: left 200ms"></span>
+            </button>
+          </div>
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 6px 0">
+            <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 500">Normalizar volume</span><span style="font-size: 13px; color: #BAC5B4">Deixa todas as faixas no mesmo nível de som.</span></span>
+            <button type="button" role="switch" aria-checked="{{normStr}}" aria-label="Normalizar volume" onClick="{{normToggle}}" style="position: relative; flex: none; width: 52px; height: 30px; border: 0; border-radius: 4px; background: {{normBg}}; cursor: pointer; padding: 0">
+              <span style="position: absolute; top: 3px; left: {{normLeft}}; width: 24px; height: 24px; border-radius: 50%; background: #F1F4EE; transition: left 200ms"></span>
+            </button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 24px; padding-top: 6px">
+            <div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px"><label for="rp-x" style="font-family: Pixelout, Roboto, sans-serif; font-size: 15px; color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.45); display: flex; justify-content: space-between">Transição entre faixas <span>{{fadeTxt}}</span></label><input id="rp-x" type="range" min="0" max="12" value="{{fade}}" onChange="{{setFade}}" style="accent-color: #9CB080"></div>
+            <div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px"><label for="rp-q" style="font-family: Pixelout, Roboto, sans-serif; font-size: 15px; color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.45)">Qualidade de reprodução</label>
+              <select id="rp-q" class="gx-in" style="height: 46px; padding: 0 14px; border-radius: 4px; border: 1.5px solid #618764; background: #0B100C; color: #DCE4D5; font-family: Pixelout, Roboto, sans-serif; font-size: 16px; box-sizing: border-box; width: 100%; caret-color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.45)"><option>Normal (160 kbps)</option><option selected>Alta (320 kbps)</option><option>Sem perda (arquivo original)</option></select></div>
+          </div>
+      </section>
+      <section aria-labelledby="ar-t" class="term" data-term=" | armazenamento" style="background-color: rgba(0,0,0,.55); background-image: repeating-linear-gradient(0deg, rgba(156,176,128,.05) 0 1px, transparent 1px 3px); backdrop-filter: blur({{blurPx}}) saturate(1.3); -webkit-backdrop-filter: blur({{blurPx}}) saturate(1.3); border: 1.5px solid #9CB080; box-shadow: 0 0 14px rgba(156,176,128,.35), inset 0 0 24px rgba(156,176,128,.08); border-radius: 8px; padding: clamp(20px, 3vw, 32px); display: flex; flex-direction: column; gap: 18px">
+        <h2 id="ar-t" style="margin: 0; font-family: Pixelout, Roboto, sans-serif; font-weight: 400; font-size: 18px; letter-spacing: 0.04em; color: #9CB080; text-shadow: 0 0 6px rgba(156,176,128,.5)">Armazenamento</h2>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <div style="display: flex; justify-content: space-between; font-size: 14px"><span>2,4 GB de 10 GB usados</span><span style="color: #BAC5B4">142 músicas</span></div>
+          <div role="progressbar" aria-label="Espaço usado" aria-valuemin="0" aria-valuemax="100" aria-valuenow="24" style="height: 10px; border-radius: 4px; background: rgba(0,0,0,.35); overflow: hidden"><div style="width: 24%; height: 100%; border-radius: 4px; background: #9CB080"></div></div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" class="gx-btn" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 18px; border: 1.5px solid #618764; border-radius: 4px; background: rgba(0,0,0,.4); color: #DCE4D5; font-family: Pixelout, Roboto, sans-serif; font-size: 16px; letter-spacing: .04em; text-decoration: none; cursor: pointer; box-sizing: border-box">Exportar biblioteca</button><a href="AdicionarMusicas-tablet.dc.html" class="gx-btn" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 18px; border: 1.5px solid #618764; border-radius: 4px; background: rgba(0,0,0,.4); color: #DCE4D5; font-family: Pixelout, Roboto, sans-serif; font-size: 16px; letter-spacing: .04em; text-decoration: none; cursor: pointer; box-sizing: border-box">Adicionar músicas</a></div>
+      </section>
+      </div>
+    </div>
+    <div style="position: sticky; bottom: 12px; z-index: 40; display: flex; flex-direction: column; gap: 8px">
+      <dc-import name="MiniPlayer" suffix="-tablet" hint-size="100%,84px"></dc-import>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.WALLS = [['Cromado', 'cromado'], ['Floresta', 'floresta'], ['Neve', 'neve'], ['Jardim', 'jardim'], ['Preto', '']];
+    this.state = { wall: 0, blur: 18, dim: 0.45, avatarUrl: null, saved: false, auto: true, norm: false, fade: 4, confirmDel: false };
+  }
+  renderVals() {
+    const s = this.state;
+    const sw = (k) => ({ [k + 'Str']: s[k] ? 'true' : 'false', [k + 'Bg']: s[k] ? '#9CB080' : 'rgba(220,228,213,.25)', [k + 'Left']: s[k] ? '25px' : '3px', [k + 'Toggle']: () => this.setState({ [k]: !s[k] }) });
+    return {
+      ...sw('auto'), ...sw('norm'),
+      wallClass: this.WALLS[s.wall][1] ? 'wp-' + this.WALLS[s.wall][1] : '',
+      dim: s.dim.toFixed(2), dimVal: Math.round(s.dim * 100), dimPct: Math.round(s.dim * 100) + '%',
+      blur: s.blur, blurPx: s.blur + 'px',
+      setBlur: (e) => this.setState({ blur: +e.target.value }),
+      setDim: (e) => this.setState({ dim: +e.target.value / 100 }),
+      walls: this.WALLS.map(([name, k], i) => ({ name, thumb: k ? 'wpt-' + k : '', checked: s.wall === i ? 'true' : 'false', ring: s.wall === i ? '0 0 0 2px #9CB080' : '0 0 0 1px rgba(220,228,213,.18)', pick: () => this.setState({ wall: i }) })),
+      hasAvatar: !!s.avatarUrl, noAvatar: !s.avatarUrl, avatarUrl: s.avatarUrl || '',
+      pickAvatar: (e) => { const f = e.target.files && e.target.files[0]; if (f) this.setState({ avatarUrl: URL.createObjectURL(f) }); },
+      removeAvatar: () => this.setState({ avatarUrl: null }),
+      saveText: s.saved ? 'Salvo ✓' : 'Salvar alterações',
+      saveProfile: () => { this.setState({ saved: true }); setTimeout(() => this.setState({ saved: false }), 1800); },
+      fade: s.fade, fadeTxt: s.fade ? s.fade + ' s' : 'desligada',
+      setFade: (e) => this.setState({ fade: +e.target.value }),
+      confirmDel: s.confirmDel,
+      askDelete: () => this.setState({ confirmDel: true }),
+      cancelDelete: () => this.setState({ confirmDel: false })
+    };
+  }
+}
+</script>
+</body>
+</html>
