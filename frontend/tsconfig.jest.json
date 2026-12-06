@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "jsx": "react-jsx",
+    "verbatimModuleSyntax": false,
+    "allowImportingTsExtensions": false,
+    // com isolatedModules o ts-jest só transpila; desligado aqui, os testes também checam tipos
+    "isolatedModules": false,
+    // "node": o setup.ts usa util (TextEncoder) e os testes usam global.fetch (seção 7)
+    "types": ["jest", "@testing-library/jest-dom", "node"]
+  }
+}

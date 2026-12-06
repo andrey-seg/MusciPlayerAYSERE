@@ -4,3 +4,14 @@
 # Sistema
 .DS_Store
 Thumbs.db
+
+# Dependências, builds e saídas locais
+node_modules/
+dist/
+coverage/
+frontend/visual/output/
+
+# Variáveis de ambiente (segredos): só o .env.example vai para o git
+.env
+.env.*
+!.env.example
