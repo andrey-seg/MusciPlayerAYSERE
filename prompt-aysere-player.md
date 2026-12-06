@@ -39,7 +39,7 @@ AltaFidelidade/
 As pastas `cd-player/`, `fonts/` e `BaixaFidelidade/` da raiz são versões antigas: ignore-as. Os `.zip` estão no `.gitignore` e também devem ser ignorados.
 
 ### 0.2 Como usar o pacote
-- **Leia por inteiro**, antes da Parte 02, `AltaFidelidade/aysere-player-handoff/AGENTS.md`, `REACT-BITS.md`, `tokens.json` e `client-components/AGENTS.md`. Antes de implementar cada tela, abra o `.dc.html` dela nas três versões e as imagens de referência correspondentes (use a ferramenta de leitura de imagem).
+- **Leia por inteiro**, antes da Parte 02-a, `AltaFidelidade/aysere-player-handoff/AGENTS.md`, `REACT-BITS.md`, `tokens.json` e `client-components/AGENTS.md`. Antes de implementar cada tela, abra o `.dc.html` dela nas três versões e as imagens de referência correspondentes (use a ferramenta de leitura de imagem).
 - **Prioridade visual** (do próprio pacote): imagem de referência > `prototype/*.dc.html` > `tokens.json` > texto do `AGENTS.md` do pacote.
 - Os endereços `/_blob/<id>` do protótipo apontam para arquivos de `assets/`: `0e1b0e7c…` = Pixelout; `d74c88ac…`, `c8f5ce21…` e `4c13a9eb…` = Roboto 400, 500 e 700; `f3f826f7…` = cromado.jpg; `4ca82d79…` = floresta.jpg; `f3eda0f1…` = neve.jpg; `c45e75c7…` = jardim.jpg.
 - **Telas** (número = arquivo de referência): 01 login (`Main`) · 02 criar conta (`Cadastro`) · 03 recuperar senha (`RecuperarSenha`) · 04 adicionar com biblioteca vazia (`BibliotecaVazia`) · 05 adicionar músicas (`AdicionarMusicas`) · 06 início/seleção (`Selecao`) · 07 tocando agora (`TocandoAgora`) · 08 busca (`Busca`) · 09 álbum (`Album`) · 10 playlists (`Playlists`) · 11 perfil (`Perfil`).
@@ -825,11 +825,12 @@ O estilo vale também para controllers, middlewares, integrações e scripts. No
 O projeto é construído em **partes pequenas e sequenciais**. Ao fim de cada parte, o contexto da conversa é considerado **fechado**: a parte seguinte pode começar numa sessão nova, sem nenhuma memória da anterior. O mesmo vale entre a fase de engenharia e a fase de implementação de uma parte (seção 12). Por isso, **a única memória do projeto são os arquivos em `docs/` (inclusive os diagramas) e o próprio código**. Nunca dependa do histórico da conversa para saber o que já foi feito.
 
 ### 9.2 Arquivos de controle
-- **`docs/PLANO.md`**: criado na Parte 0. Lista todas as partes com: ID (`01`, `02`…), título, objetivo, escopo (recursos, endpoints, telas e versões, migrations), **diagramas a criar ou atualizar (seção 12.2)**, arquivos previstos, regras de negócio, testes previstos, telas a comparar visualmente, critérios de aceite e dependências. Só muda com aprovação do usuário, registrada na seção "Histórico de alterações" do próprio arquivo
+- **`docs/PLANO.md`**: criado na Parte 0. Lista todas as partes, agrupadas nos blocos da seção 9.8, com: ID (`01`, `02-a`, `02-b`…), título, objetivo, escopo (recursos, endpoints, telas e versões, migrations), **diagramas a criar ou atualizar (seção 12.2)**, arquivos previstos, regras de negócio, testes previstos, telas a comparar visualmente, critérios de aceite e dependências. Só muda com aprovação do usuário, registrada na seção "Histórico de alterações" do próprio arquivo
 - **`docs/ESTADO.md`**: curto (até ~40 linhas), sempre atualizado. Contém: parte atual, **fase atual (engenharia ou implementação)** e status, última parte aprovada, arquivos já concluídos na parte atual, **próximo passo exato** (próximo arquivo a criar) e comandos de verificação
 - **`docs/relatorios/PARTE-NN-engenharia.md`**: relatório da fase de engenharia de cada parte, no modelo da seção 12.6
 - **`docs/relatorios/PARTE-NN.md`**: relatório da fase de implementação de cada parte, no modelo da seção 9.5
 - **`docs/diagramas/`**: os diagramas e o índice `README.md` (seção 12.2)
+- Em nomes de arquivo, mensagens e modelos, `NN` é o ID completo da parte (`03`, `04-b`), ex.: `docs/relatorios/PARTE-04-b-engenharia.md`
 
 ### 9.3 Ciclo obrigatório de cada parte
 1. **Verificação de entrada** (sempre, inclusive ao retomar uma parte interrompida e ao passar da fase de engenharia para a de implementação):
@@ -863,7 +864,7 @@ O projeto é construído em **partes pequenas e sequenciais**. Ao fim de cada pa
 
 - **Status:** EM ANDAMENTO | AGUARDANDO REVISÃO | APROVADA (AAAA-MM-DD) | BLOQUEADA
 - **Data:** AAAA-MM-DD
-- **Parte anterior:** NN-1 — status verificado: APROVADA
+- **Parte anterior:** <ID da parte anterior no `PLANO.md`> — status verificado: APROVADA
 
 ## 1. Verificação de entrada
 | Item verificado | Resultado |
@@ -922,31 +923,74 @@ ID, título e primeiro arquivo a criar.
 
 > ✅ **Parte NN concluída**: <título>. Relatório em `docs/relatorios/PARTE-NN.md`. Testes: **Y passando**. Fidelidade visual: <pior percentual da parte ou "não se aplica">.
 > Revise o código (os pontos de atenção estão na seção 12 do relatório).
-> Responda **"aprovado"** para eu seguir para a **Parte NN+1: <título>**, ou descreva os ajustes.
+> Responda **"aprovado"** para eu seguir para a **Parte <ID da próxima parte no `PLANO.md`>: <título>**, ou descreva os ajustes.
 
 ### 9.7 Interrupção por limite de contexto ou de tokens
-- Planeje partes que caibam numa sessão (referência: até ~15 arquivos de código ou um recurso completo de ponta a ponta). A fase de engenharia e a de implementação podem ficar em sessões diferentes. Se uma parte do plano se mostrar grande demais, proponha dividi-la (`NN-a`, `NN-b`) e peça aprovação
+- Cada parte trata de **um assunto só** e cabe com folga numa sessão, para que cada revisão se faça numa leitura. Referência: até ~8 arquivos de produção (arquivos gerados, como os ícones, contam como um), até ~8 suítes de teste novas e até 3 diagramas criados ou alterados. No front, a menor unidade de tela é uma tela do pacote nos dois bundles; a lógica que ela usa (api, hooks, efeitos, funções puras) vem antes, em partes do mesmo bloco. A fase de engenharia e a de implementação podem ficar em sessões diferentes. Se uma parte se mostrar grande demais, proponha dividi-la (`03` vira `03-a` e `03-b`; `07-e` vira `07-e1` e `07-e2`) e peça aprovação
 - Ao perceber que a resposta ou o contexto está perto do limite: termine o **arquivo atual inteiro** (nunca pare no meio de um arquivo), atualize `docs/ESTADO.md` (fase atual, status EM ANDAMENTO, arquivos e diagramas concluídos, próximo arquivo) e grave o relatório parcial com status EM ANDAMENTO e as seções preenchidas até ali. Diga ao usuário que a parte foi interrompida e qual é o próximo arquivo
 - Retomada: a nova sessão começa pelo passo 1 do ciclo (verificação de entrada), mesmo no meio de uma parte, e continua do próximo arquivo indicado, sem reescrever arquivos concluídos (salvo divergência encontrada)
 - Imagens de referência são grandes: abra só as da tela em que está trabalhando
 
 ### 9.8 Plano de partes
 - **Parte 0 (Planejamento):** ler este documento, o pacote de design (seção 0.2) e, se houver acesso à rede, as pastas de referência do repositório do autor (seção 5.0), e gerar `docs/PLANO.md`, `docs/ESTADO.md` e os diagramas da Parte 00 (seção 12.2), verificados pela etapa 2 da seção 12.4. **Nenhum código nem teste nesta parte.** O relatório é `docs/relatorios/PARTE-00.md`, com a seção "Pontos para sua orientação" do modelo da seção 12.6, e a parte tem uma única revisão. Termine com a mensagem da seção 9.6.2, pedindo a aprovação do plano e dos diagramas de arquitetura
-- Cada parte de 01 a 13 tem a fase de engenharia e a fase de implementação (seção 12), com os diagramas mínimos da seção 12.2
-- Use exatamente esta divisão. Só proponha mudar se uma parte não couber numa sessão (seção 9.7):
+- **Blocos e partes.** De 01 em diante, o trabalho é dividido em **partes pequenas**, agrupadas em **blocos** numerados de 01 a 13. O ID de uma parte é o número do bloco seguido de uma letra (`02-a`, `02-b`…), ou só o número quando o bloco tem uma parte só (`01`, `03`, `05`). As partes são feitas na ordem abaixo, uma de cada vez, e **cada parte tem a fase de engenharia e a fase de implementação** (seção 12), com relatório e parada para revisão em cada fase. Os diagramas mínimos de cada bloco (seção 12.2) são distribuídos entre as partes dele no `PLANO.md`
+- Use exatamente esta divisão. Só proponha mudar se uma parte não couber numa sessão (seção 9.7). Se o `PLANO.md` existente tiver sido gerado com uma divisão anterior, a verificação de entrada para e propõe ao usuário a atualização dele para esta divisão, com o destino de cada coisa já feita na parte em andamento; partes já aprovadas ficam como estão
   - **01 Fundação do back-end:** monorepo, configs, contratos base, `config/env.ts`, `/api/health`, middlewares base, `helmet` com a CSP, `common/crypto.ts`, Jest do back-end e do front configurados e passando
-  - **02 Sistema de design:** `entry.tsx` e os dois bundles vazios com as rotas, fontes, `base.css`, `desktop.css`, `mobile.css`, tokens, `AppearanceContext`, `shared/icons/`, `shared/cd/` (D5), `shared/ui/` nas duas versões, `AppHeader`/`TabBar`/`WallpaperPanel` sem dados, uma página interna de vitrine (`/__kit`, só em dev) e a infraestrutura de `npm run visual`
+  - **02 Sistema de design**
+    - **02-a Bundles e rotas:** `vite.config.ts`, `index.html`, `entry.tsx` com `chooseBundle`, os dois bundles com `mount` e as rotas provisórias (página "em construção" no estilo terminal, com o `TerminalPanel`), o `AppLayout` inicial, `base.css`, `desktop.css`, `mobile.css`, tokens e fontes
+    - **02-b Aparência:** `AppearanceContext`, wallpapers, fundo, desfoque e escurecer por bundle em `localStorage`, movimento reduzido
+    - **02-c Ícones e CDs:** `shared/icons/` (D6) e `shared/cd/` (D5)
+    - **02-d Componentes de UI:** `shared/ui/` nas duas versões
+    - **02-e Cabeçalho e navegação:** `AppHeader`, `TabBar` e `WallpaperPanel` sem dados, nos dois bundles
+    - **02-f Vitrine e comparação visual:** a página interna `/__kit` (só em dev) e a infraestrutura de `npm run visual`
   - **03 Banco:** `pool.ts`, runner de migrations, `container.ts` com a escolha memória/Postgres, testes de repositório condicionais
-  - **04 Contas:** `users`, `password_reset_tokens`, cadastro, login, logout, me, recuperação de senha com e-mail, `token_version`, rate limits, seed; telas 01, 02 e 03 nos dois bundles com `HoloMosaic` e `ParticleLogo` (D1); `AuthContext` e `RequireAuth`
+  - **04 Contas**
+    - **04-a Login e sessão (back-end):** `users`, `User`, repositórios, seed, login, logout, me, `authenticate` com `token_version`, cookie e o rate limit do login
+    - **04-b Cadastro (back-end):** cadastro com `SIGNUP_ENABLED` e o rate limit dele
+    - **04-c Recuperação de senha (back-end):** `password_reset_tokens`, e-mail (SMTP e console), `forgot` e `reset` com o rate limit deles
+    - **04-d Sessão no front:** `authApi`, `AuthContext`, `RequireAuth`, mensagens de erro e força da senha
+    - **04-e Efeitos da entrada:** `HoloMosaic` e `ParticleLogo` (D1)
+    - **04-f Tela de login:** tela 01 nos dois bundles
+    - **04-g Criar conta e recuperar senha:** telas 02 e 03 nos dois bundles
   - **05 Deploy:** configuração da Render e da Neon, `render.yaml` opcional, `README` de deploy; o app sobe e o login funciona em produção. Fica cedo de propósito, para que problemas de infraestrutura apareçam logo
-  - **06 Google Drive:** `DriveConnection`, `GoogleOAuthClient`, `GoogleDriveClient`, `FakeGoogleDriveClient`, connect/callback/disconnect, pasta, `/api/drive/access-token`, cota; `useDriveConnection` e o bloco de conexão (usado depois em Perfil › Armazenamento e em `/adicionar`); passo a passo do Google Cloud no `README`
-  - **07 Adicionar músicas:** `Track`, `Album`, capas, `driveUploadClient`, `analyzeAudio`, `imageResize`, `POST /api/tracks` com conferência no Drive, edição e exclusão; telas 04 e 05 nos dois bundles, incluindo o modo de edição (D9, D10)
-  - **08 Player:** `driveMediaClient`, `queue.ts`, `fade.ts`, `PlayerContext`, `PlayerProgressContext`, `Waveform`, `MiniPlayer` nas duas versões, Media Session, registro de audição, favoritar; tela 07 (fila e letra) nos dois bundles
-  - **09 Início:** tela 06 nos dois bundles: `CDCoverflow` com a régua, painel "Tocando agora", "Sua coleção" (grade e lista, ordenação), `UserMenu` e `WallpaperPanel` funcionais
-  - **10 Busca e álbum:** telas 08 e 09 nos dois bundles, edição de álbum, favoritar álbum e "+ playlist" (seletor de playlist reutilizado nas telas 07 e 09)
-  - **11 Playlists:** `Playlist`, CRUD, adicionar, remover e reordenar; tela 10 nos dois bundles
-  - **12 Perfil:** tela 11 nos dois bundles: perfil e avatar, troca de senha, sair, excluir conta, aparência, reprodução (D12, D13), armazenamento (D14) e exportar biblioteca
-  - **13 Final:** revisão de segurança (seção 10), passada visual completa nas 33 combinações de tela e versão, teste manual de ponta a ponta em produção descrito no relatório e `README` completo (inclui a licença da Pixelout, D16, e como converter músicas para Opus ou AAC com `ffmpeg` para economizar espaço no Drive)
+  - **06 Google Drive**
+    - **06-a Conectar (back-end):** `DriveConnection`, `GoogleOAuthClient`, `GoogleDriveClient`, `FakeGoogleDriveClient`, `state` assinado, connect e callback com a criação da pasta
+    - **06-b Token, cota e desconexão (back-end):** `/api/drive/access-token` (cache), cota, disconnect, `invalid_grant` → `EXPIRED` e pasta apagada → recriar
+    - **06-c Drive no front:** `driveApi`, `useDriveConnection` e o bloco de conexão nos dois bundles (usado depois em Perfil › Armazenamento e em `/adicionar`); passo a passo do Google Cloud no `README`
+  - **07 Adicionar músicas**
+    - **07-a Faixas e álbuns (back-end):** `Track`, `Album`, `POST /api/tracks` com conferência no Drive e a regra de álbum, listar e buscar faixas
+    - **07-b Capas, edição e exclusão (back-end):** capas, editar (D9) e excluir (D10)
+    - **07-c Envio e análise no navegador:** `driveUploadClient`, `trackApi`, `analyzeAudio`, `imageResize` e as funções puras de apoio
+    - **07-d Fila de envio:** `useAddMusic` (fila, validação, envio, cancelar e tentar de novo)
+    - **07-e Telas 04 e 05:** biblioteca vazia e adicionar músicas nos dois bundles
+    - **07-f Modo de edição:** tela 05 com `?faixa=<id>` (D9, D10) nos dois bundles
+  - **08 Player**
+    - **08-a Favoritar e audição (back-end):** favoritar, desfavoritar e registrar audição
+    - **08-b Fila, fade e letra:** `queue.ts`, `fade.ts` e `lrc.ts` (funções puras)
+    - **08-c Motor do player:** `driveMediaClient`, `PlayerContext`, `PlayerProgressContext` e Media Session
+    - **08-d MiniPlayer:** `Waveform` (D4) e `MiniPlayer` nas duas versões
+    - **08-e Tocando agora:** tela 07 (fila e letra) nos dois bundles
+  - **09 Início**
+    - **09-a Recentes e biblioteca:** `findRecentlyPlayed`, a rota dele e `useLibrary`
+    - **09-b Coverflow:** a fórmula pura e o `CDCoverflow` com a régua, roda, arrasto e teclado
+    - **09-c Tela 06:** página Início nos dois bundles, com o painel "Tocando agora", "Sua coleção" (grade e lista, ordenação), `UserMenu` e `WallpaperPanel` funcionais
+  - **10 Busca e álbum**
+    - **10-a Álbuns (back-end):** listar, abrir, editar (com `"Album already exists"`) e favoritar álbuns
+    - **10-b Playlist mínima (back-end):** criar, listar e adicionar faixas, o necessário para o seletor "+ playlist"
+    - **10-c Busca:** normalização, filtros, buscas recentes e tela 08 nos dois bundles
+    - **10-d Álbum e "+ playlist":** tela 09 nos dois bundles e o seletor de playlist (reutilizado nas telas 07 e 09)
+  - **11 Playlists**
+    - **11-a Playlists completas (back-end):** abrir, editar, remover faixa, reordenar e excluir
+    - **11-b Tela 10:** página Playlists nos dois bundles
+  - **12 Perfil**
+    - **12-a Perfil, senha e avatar (back-end):** dados do perfil, troca de senha e avatar
+    - **12-b Conta e biblioteca (back-end):** excluir conta (lixeira do Drive, revogação, cascade), estatísticas e exportar biblioteca
+    - **12-c Perfil no front:** `profileApi`, `libraryApi`, `useProfile` e o "Trocar foto" do `UserMenu`
+    - **12-d Tela 11:** perfil e avatar, troca de senha, sair, excluir conta, aparência, reprodução (D12, D13), armazenamento (D14) e exportar biblioteca, nos dois bundles
+  - **13 Final**
+    - **13-a Revisão de segurança:** a lista da seção 10 e `fluxo/seguranca.md`
+    - **13-b Passada visual e cobertura:** as 33 combinações de tela e versão e a cobertura mínima
+    - **13-c Produção e README:** teste manual de ponta a ponta em produção descrito no relatório e `README` completo (inclui a licença da Pixelout, D16, e como converter músicas para Opus ou AAC com `ffmpeg` para economizar espaço no Drive)
 
 ### 9.9 Entrega dos arquivos em cada parte
 - **Fase de engenharia:** diagramas de fluxo → de atividade → de sequência → `docs/diagramas/README.md` → testes derivados (back-end, depois front-end) → relatório de engenharia → `ESTADO.md`
@@ -1147,7 +1191,7 @@ Siga o `AGENTS.md` do pacote para aparência, estados e interação de cada tela
 ### 12.1 Princípio
 Em cada parte, a **engenharia vem antes do código**. Os diagramas de fluxo, atividade e sequência da parte são feitos, verificados e transformados em testes, e passam pela **orientação e revisão do usuário**, antes de qualquer código de produção daquela parte. O código implementa o que os diagramas aprovados definem; ele não é o lugar onde o desenho é decidido.
 
-Por isso, cada parte de 01 a 13 tem **duas fases**, cada uma com relatório próprio e parada para revisão (seção 9):
+Por isso, cada parte, de 01 em diante, tem **duas fases**, cada uma com relatório próprio e parada para revisão (seção 9):
 
 | Fase | O que entrega | Relatório | Termina com |
 |---|---|---|---|
@@ -1168,9 +1212,9 @@ docs/diagramas/
 └── sequencia/       # sequenceDiagram: um caso de uso por arquivo
 ```
 
-O mínimo de cada parte está abaixo. O `PLANO.md` repete essa lista em cada parte, e a parte acrescenta diagramas quando trouxer caso de uso ou processo que não caiba nos existentes.
+O mínimo de cada bloco (seção 9.8) está abaixo. O `PLANO.md` distribui esses diagramas entre as partes do bloco: cada diagrama entra na parte que implementa o caso de uso ou o processo dele. Faça diagramas do tamanho da parte: um diagrama que cobriria várias partes é dividido por assunto, para que cada revisão de engenharia leia só o que vai ser implementado. Uma parte acrescenta diagramas quando trouxer caso de uso ou processo que não caiba nos existentes.
 
-| Parte | Diagramas mínimos |
+| Bloco | Diagramas mínimos |
 |---|---|
 | 00 | `fluxo/arquitetura.md` (navegador, Express na Render, Neon, Google Drive, SMTP; deixa claro que o áudio nunca passa pela Render), `fluxo/bundles.md` (`chooseBundle` → `app/desktop` ou `app/mobile`), `README.md` do índice |
 | 01 | `fluxo/pipeline-requisicao.md` (ordem do `app.ts`, seção 5), `sequencia/tratamento-de-erros.md` (service → `IApiResponse` → `sendResponse`; `errorHandler`, `notFound`), `sequencia/health.md` |
@@ -1247,7 +1291,7 @@ Grave `docs/relatorios/PARTE-NN-engenharia.md` (modelo da seção 12.6), atualiz
 
 - **Status:** EM ANDAMENTO | AGUARDANDO REVISÃO | APROVADA (AAAA-MM-DD) | BLOQUEADA
 - **Data:** AAAA-MM-DD
-- **Parte anterior:** NN-1 — status verificado: APROVADA
+- **Parte anterior:** <ID da parte anterior no `PLANO.md`> — status verificado: APROVADA
 
 ## 1. Verificação de entrada
 (mesma tabela da seção 9.5)
